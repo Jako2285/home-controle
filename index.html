@@ -1,1151 +1,658 @@
 
-
 <!DOCTYPE html>
-
-<html lang="ar" dir="rtl">
-
+<html lang="en">
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-
-<meta name="theme-color" content="#08090d">
-
-<title>NEXUS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080d">
+<title>AZMOUR FOOTBALL ACADEMY</title>
 
 <style>
-
-:root{--bg:#08090d;--panel:#11131b;--panel2:#191c28;--text:#f5f5fa;--muted:#85899d;--line:#282b3b;--purple:#9b7cff;--pink:#e17bff;--green:#48d7a0;--red:#ff647c;--yellow:#ffd166;--blue:#65baff}
-
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-
+:root{
+  --bg:#05080d;
+  --panel:#0c1118;
+  --panel2:#101722;
+  --line:#202a36;
+  --muted:#8d98a8;
+  --white:#f7f9fc;
+  --blue:#1677ff;
+  --blue2:#4ba3ff;
+  --green:#24c779;
+  --orange:#ff9d3d;
+  --red:#e84b57;
+  --yellow:#f3c84b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 50% -10%,rgba(22,119,255,.09),transparent 35%),
+    var(--bg);
+  color:var(--white);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,Helvetica,sans-serif;
+}
 button,input,textarea,select{font:inherit}
+button{cursor:pointer;transition:.18s ease}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+img{max-width:100%}
 
-button{cursor:pointer;color:inherit;border:0}
+header{
+  height:70px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:rgba(5,8,13,.92);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  z-index:50;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{width:42px;height:42px;object-fit:contain;display:none}
+.brand-logo.show{display:block}
+.logo-text{font-size:15px;font-weight:950;letter-spacing:1.5px;line-height:1.05}
+.logo-text span{display:block;color:var(--blue2);font-size:9px;letter-spacing:2.5px;margin-top:4px}
+.actions{display:flex;gap:7px}
+.btn{
+  border:1px solid var(--blue);
+  background:var(--blue);
+  color:#fff;
+  padding:12px 17px;
+  font-weight:850;
+  border-radius:12px;
+  box-shadow:0 5px 25px rgba(22,119,255,.12);
+}
+.btn:hover{background:#2b87ff}
+.outline{background:#ffffff04;color:#fff;border-color:#34404f;box-shadow:none}
+.outline:hover{border-color:#4d617b;background:#ffffff08}
+.danger{background:#2a1014;color:#ff7b84;border-color:#63262d;box-shadow:none}
+.green{background:#123d2b;color:#65e4a0;border-color:#216c48}
+.orange{background:#3c2612;color:#ffb65f;border-color:#71461d}
+.small{padding:9px 12px;font-size:11px;border-radius:10px}
 
-.app{max-width:600px;margin:auto;min-height:100vh;padding:20px 16px 110px}
+.hero{
+  min-height:calc(100vh - 70px);
+  min-height:calc(100svh - 70px);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:55px 20px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 32%,rgba(20,103,220,.16),transparent 28%),linear-gradient(180deg,#07101c 0%,#05080d 75%);
+}
+.hero:before{
+  content:"";position:absolute;width:430px;height:430px;
+  border:1px solid rgba(75,163,255,.11);border-radius:50%;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 100px rgba(22,119,255,.06),inset 0 0 100px rgba(22,119,255,.025);
+}
+.hero-content{width:min(850px,100%);position:relative;z-index:2}
+.hero-logo{width:min(145px,38vw);height:min(145px,38vw);object-fit:contain;margin:0 auto 25px;filter:drop-shadow(0 15px 40px rgba(0,0,0,.55))}
+.eyebrow{color:#aab7c8;letter-spacing:3px;font-size:10px;font-weight:900}
+.hero h1{margin:20px 0 12px;font-size:clamp(38px,9vw,82px);line-height:.95;letter-spacing:-2px;font-weight:950}
+.hero h1 span{color:var(--blue2)}
+.hero p{color:#aeb8c7;max-width:650px;margin:18px auto;line-height:1.8;font-size:15px}
+.hero-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:27px}
 
-header{display:flex;justify-content:space-between;align-items:center;margin:10px 0 25px}
-
-.brand{font-size:25px;font-weight:900;letter-spacing:3px}
-
-.brand span{color:var(--purple)}
-
-.avatar{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#9b7cff,#e17bff);display:grid;place-items:center;font-weight:900;color:#08090d}
-
-h1{font-size:29px;margin:8px 0}
-
-h2{font-size:20px;margin:0 0 14px}
-
-h3{font-size:16px;margin:0 0 8px}
-
-p{color:var(--muted);line-height:1.6}
-
-.small{font-size:12px;color:var(--muted)}
-
-.page{display:none;animation:appear .2s ease}
-
-.page.active{display:block}
-
-@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
-
-.card{background:var(--panel);border:1px solid var(--line);border-radius:23px;padding:18px;margin:13px 0}
-
-.hero{background:linear-gradient(145deg,#211b3a,#12131d 70%);border:1px solid #393052;border-radius:27px;padding:23px;margin:18px 0}
-
-.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
-
-.big{font-size:35px;font-weight:850;letter-spacing:-1px;margin:8px 0}
-
+.section{max-width:1450px;margin:auto;padding:45px 5% 75px;min-height:70vh}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:24px}
+.heading h2{margin:7px 0 0;font-size:clamp(25px,4vw,35px);font-weight:950;letter-spacing:-.8px}
 .muted{color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.product{background:linear-gradient(145deg,#111821,#090d12);border:1px solid #202a36;border-radius:17px;overflow:hidden;transition:.25s ease}
+.product:hover{transform:translateY(-4px);border-color:rgba(22,119,255,.55);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.product-image{aspect-ratio:1/1.08;background:radial-gradient(circle at center,#18212c,#090d12);padding:12px;position:relative;cursor:pointer}
+.product-image img{width:100%;height:100%;object-fit:contain}
+.product-info{padding:14px}
+.product-info h3{margin:0 0 7px;font-size:15px;font-weight:900}
+.description{color:#8995a5;font-size:11px;line-height:1.65;min-height:36px}
+.price{font-size:18px;font-weight:950;margin:12px 0}
+.promo-old{color:#ed5d67;text-decoration:line-through;font-size:14px;margin-right:7px;font-weight:800}
+.promo-new{color:#32d783;font-size:19px;font-weight:950}
+.stock{color:var(--green);font-size:10px;font-weight:850;margin:10px 0 12px}
+.stock.low{color:var(--orange)}
+.stock.sold{color:#ff6d77}
+.sizes-mini{color:#8895a6;font-size:9px;margin-bottom:11px;letter-spacing:.6px}
+.product-info .btn{width:100%}
+.empty{border:1px dashed #303b49;border-radius:16px;padding:40px 20px;text-align:center;color:#758091;grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:#657181;font-size:10px;letter-spacing:1px}
 
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);z-index:100;display:flex;align-items:center;justify-content:center;padding:17px}
+.modal{width:min(470px,100%);max-height:92vh;max-height:92svh;overflow:auto;background:linear-gradient(145deg,#111821,#090d12);border:1px solid #293544;border-radius:21px;padding:22px;box-shadow:0 30px 100px rgba(0,0,0,.7)}
+.modal h2{margin:0 0 8px}
+.modal.product-modal{width:min(1050px,100%);padding:0;overflow:auto}
+#productDetailContent{display:grid;grid-template-columns:1.05fr .95fr}
+.detail-image{min-height:560px;padding:25px;background:radial-gradient(circle,#18212c,#090d12);display:flex;align-items:center;justify-content:center;position:relative}
+.detail-image img{width:100%;height:100%;max-height:78vh;object-fit:contain}
+.detail-content{padding:40px;align-self:center}
+.detail-content h2{font-size:34px;font-weight:950;margin:15px 0}
+.detail-price{font-size:28px;font-weight:950;margin:18px 0}
+.detail-description{color:#aab4c1;line-height:1.8;white-space:pre-wrap;font-size:13px}
+.close-detail{position:absolute;top:12px;right:12px;width:39px;height:39px;border-radius:50%;border:1px solid #394656;background:#080c12dd;color:white;font-size:22px;z-index:3}
 
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.field label{color:#aab4c1;font-size:10px;font-weight:900;letter-spacing:.7px}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #2c3846;background:#070b10;color:white;border-radius:11px;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.08)}
+.field textarea{min-height:90px;resize:vertical}
+.field input[type=file]{padding:9px}
+.row{display:flex;gap:9px}
+.row>*{flex:1;min-width:0}
+.size-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.size-box{background:#090d12;border:1px solid #2b3745;border-radius:10px;padding:9px 5px;text-align:center}
+.size-box span{display:block;font-size:10px;font-weight:950;margin-bottom:5px}
+.size-box input{text-align:center;padding:8px 3px}
+.number-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:160px;overflow:auto;padding:2px}
+.number-option{border:1px solid #2b3745;background:#080c11;color:#dbe4ef;padding:9px 3px;border-radius:8px;font-weight:900;font-size:11px;cursor:pointer}
+.number-option.active{background:var(--blue);border-color:var(--blue)}
+.number-option.disabled{opacity:.25;text-decoration:line-through;cursor:not-allowed}
 
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:15px;min-width:0}
+.admin-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px}
+.admin-nav{display:flex;flex-direction:column;gap:7px}
+.admin-nav button{text-align:left;border-radius:11px}
+.admin-nav button.active{border-color:var(--blue);color:#66b4ff;background:rgba(22,119,255,.08)}
+.admin-content{min-width:0}
+.notice{border:1px solid #273342;background:#0d131b;border-radius:13px;padding:13px;color:#8f9baa;font-size:10px;line-height:1.7;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px}
+.stat{background:linear-gradient(145deg,#111821,#090d12);border:1px solid #24303e;border-radius:14px;padding:16px}
+.stat span{display:block;color:#778393;font-size:9px;font-weight:900;margin-bottom:8px}
+.stat strong{font-size:24px}
+.admin-product,.order-card,.player-admin-card{background:linear-gradient(145deg,#111821,#090d12);border:1px solid #273342;border-radius:15px;padding:14px;margin-bottom:10px}
+.admin-product{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-product img{width:58px;height:68px;object-fit:contain;border-radius:9px;background:#080c11}
+.admin-product-info{flex:1;min-width:120px}
+.admin-product-info strong{display:block;margin-bottom:5px;font-size:13px}
+.admin-product-info small{color:#7f8b9a}
+.admin-product-actions{display:flex;gap:6px;flex-wrap:wrap}
+.order-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.order-top strong{font-size:13px}
+.order-details{color:#aeb8c4;font-size:12px;line-height:1.8;white-space:pre-wrap;margin:12px 0}
+.order-items{border-top:1px solid #283341;padding-top:11px;color:#dce3eb;font-size:12px;line-height:1.8}
+.order-status-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:13px}
+.order-status-actions button{padding:10px 4px;border-radius:9px;border:1px solid transparent;font-size:10px;font-weight:950}
+.status-done{background:#123c2a;color:#62dfa0;border-color:#216c48!important}
+.status-wait{background:#3c3012;color:#f5d06d;border-color:#66521f!important}
+.status-reject{background:#3a151a;color:#ff7880;border-color:#6c252d!important}
+.current{outline:1px solid white;outline-offset:1px}
+.badge{font-size:9px;font-weight:950;padding:6px 8px;border-radius:7px}
+.badge-green{background:#123c2a;color:#65dfa0}
+.badge-orange{background:#3c2612;color:#ffb05a}
+.badge-red{background:#3a151a;color:#ff7a82}
+.badge-blue{background:#112b4a;color:#67b6ff}
+.player-admin-card{display:flex;align-items:center;gap:12px}
+.player-admin-photo{width:65px;height:75px;border-radius:11px;object-fit:cover;background:#111821}
+.player-admin-info{flex:1;min-width:120px}
+.player-admin-info strong{display:block;font-size:14px;margin-bottom:5px}
+.player-admin-info small{color:#818d9d}
+.attendance-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.dot-green{background:var(--green)}
+.dot-orange{background:var(--orange)}
+.dot-red{background:var(--red)}
+.players-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.player-card{background:linear-gradient(145deg,#111821,#090d12);border:1px solid #253140;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s ease}
+.player-card:hover{transform:translateY(-4px);border-color:rgba(22,119,255,.55);box-shadow:0 18px 50px #0005}
+.player-photo{width:100%;aspect-ratio:1/1.08;object-fit:cover;background:#111821}
+.player-info{padding:13px}
+.player-name{font-weight:950;font-size:15px}
+.player-age{color:#8b97a7;font-size:10px;margin-top:5px}
+.attendance{margin-top:10px;font-size:9px;font-weight:900;display:flex;align-items:center;gap:6px}
+.analysis-detail{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px}
+.profile-card,.radar-card{background:linear-gradient(145deg,#111821,#090d12);border:1px solid #273342;border-radius:18px;padding:20px}
+.profile-photo{width:100%;aspect-ratio:1/1;border-radius:14px;object-fit:cover;background:#101720}
+.profile-name{font-size:25px;font-weight:950;margin:16px 0 4px}
+.profile-category{color:#7e8b9c;font-size:11px}
+.profile-status{margin-top:12px;display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:950}
+.profile-data{margin-top:20px;display:grid;gap:10px}
+.data-row{display:flex;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid #202b38;font-size:11px}
+.data-row span:first-child{color:#778494}
+.data-row span:last-child{color:#e5ebf2;text-align:right;font-weight:800}
+.radar-card h3{margin-top:0;font-size:17px}
+.radar-wrap{width:100%;max-width:620px;margin:10px auto;aspect-ratio:1/1}
+canvas{width:100%;height:100%;display:block}
+.notes{margin-top:15px;padding:15px;border:1px solid #263342;border-radius:12px;color:#aeb8c4;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.player-form-preview{display:flex;align-items:center;gap:15px;background:#090d12;border:1px solid #253140;border-radius:13px;padding:12px;margin-bottom:15px}
+.player-form-preview img{width:70px;height:80px;object-fit:cover;border-radius:9px}
+.check{display:flex;align-items:center;gap:8px;font-size:11px;color:#aab4c1}
+.check input{width:auto}
 
-.stat .num{font-size:23px;font-weight:800;margin-top:8px;overflow-wrap:anywhere}
+.trait-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.trait-chip{padding:7px 10px;border:1px solid #334253;background:rgba(255,255,255,.045);border-radius:10px;color:#c8d5e4;font-size:10px;backdrop-filter:blur(12px)}
+.rate-box{display:flex;align-items:center;gap:10px;margin:12px 0}
+.rate-number{font-size:38px;font-weight:950;letter-spacing:-2px}
+.rate-label{font-size:10px;color:#8593a5;font-weight:900}
+.trend-up{color:#24c779}.trend-down{color:#e84b57}.trend-stable{color:#f3c84b}
+.weakness-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.weakness-chip{background:#35151b;border:1px solid #71303a;color:#ff8790;padding:7px 9px;border-radius:9px;font-size:10px}
+.match-card{background:linear-gradient(145deg,#111a25,#090e15);border:1px solid #29384a;border-radius:16px;padding:16px;margin:12px 0}
+.match-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.match-opponent{font-size:19px;font-weight:950}
+.match-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.match-meta div{background:#080e16;border:1px solid #202e3d;border-radius:10px;padding:10px}
+.match-meta small{display:block;color:#8290a1;font-size:9px;margin-bottom:5px}
+.match-meta strong{font-size:12px}
+.match-roster{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.roster-player{border:1px solid #34485d;background:#101c2a;color:#d9e8f8;border-radius:9px;padding:7px 10px;font-size:10px}
+.match-photo{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:12px}
+.section-mini-title{font-size:12px;font-weight:950;color:#aebdd0;margin:17px 0 8px;letter-spacing:.5px}
+.trend-mark{font-size:17px;font-weight:950;line-height:1}
 
-.btn{background:var(--purple);color:#09090e;border-radius:15px;padding:13px 16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#f5f7fa;color:#10151b;padding:12px 17px;z-index:200;max-width:90%;font-size:11px;font-weight:800;border-radius:12px;box-shadow:0 10px 40px #0009;text-align:center}
 
-.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-
-.btn.danger{background:#401b27;color:#ff9eac}
-
-.btn.full{width:100%}
-
-.btn.smallbtn{padding:8px 11px;font-size:12px;border-radius:11px}
-
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-
-.field{margin:12px 0}
-
-label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
-
-input,textarea,select{width:100%;padding:14px;border-radius:14px;background:#0b0d14;border:1px solid var(--line);color:var(--text);outline:none}
-
-input:focus,textarea:focus,select:focus{border-color:var(--purple)}
-
-textarea{resize:vertical;min-height:90px}
-
-.progress{height:9px;background:#292b3a;border-radius:20px;overflow:hidden;margin:12px 0}
-
-.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:20px;transition:width .25s}
-
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0b0c12f5;border-top:1px solid var(--line);padding:9px 7px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;backdrop-filter:blur(18px)}
-
-.nav button{background:transparent;color:var(--muted);border-radius:14px;padding:9px 5px;flex:1;max-width:100px;font-size:10px;font-weight:700}
-
-.nav button .ico{display:block;font-size:20px;margin-bottom:4px}
-
-.nav button.active{background:#272039;color:#c7b4ff}
-
-.empty{text-align:center;padding:25px 10px;color:var(--muted)}
-
-.item{padding:14px 0;border-bottom:1px solid var(--line)}
-
-.item:last-child{border-bottom:0}
-
-.tag{display:inline-block;background:#252037;color:#c9baff;border-radius:8px;padding:5px 8px;font-size:11px}
-
-.notice{padding:12px;border-radius:14px;background:#242034;color:#cfc4ff;font-size:12px;line-height:1.6;margin:12px 0}
-
-.dangertext{color:var(--red)}.greentext{color:var(--green)}.yellowtext{color:var(--yellow)}
-
-.motor-hero{background:linear-gradient(145deg,#241b39,#11131b 65%);border:1px solid #44335d;border-radius:26px;padding:20px;margin:14px 0}
-
-.motor-logo{font-size:12px;font-weight:900;letter-spacing:4px;color:#bca7ff}
-
-.motor-logo strong{color:#fff;font-size:25px;letter-spacing:2px;display:block;margin-top:5px}
-
-.odometer{font-size:37px;font-weight:900;letter-spacing:-1px;margin:16px 0 2px}
-
-.unit{font-size:12px;color:var(--muted)}
-
-.motor-progress{height:12px;background:#292b3a;border-radius:20px;overflow:hidden;margin:14px 0 8px}
-
-.motor-progress span{display:block;height:100%;background:linear-gradient(90deg,#6c57d9,#d98aff);border-radius:20px;transition:width .3s}
-
-.reminder-line{border-right:3px solid var(--purple);padding-right:12px;margin:13px 0}
-
-.photo-box{border:1px dashed #48425c;border-radius:17px;padding:15px;margin:12px 0;background:#0b0d14}
-
-.photo-box input{padding:10px}
-
-#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#f2efff;color:#161020;padding:12px 18px;border-radius:13px;font-weight:800;font-size:13px;display:none;z-index:20;max-width:90%;text-align:center}
-
-.ltr{direction:ltr;text-align:left}
-
-hr{border:0;border-top:1px solid var(--line);margin:15px 0}
-
-@media(min-width:500px){.app{padding-top:25px}.grid{gap:14px}}
-
+@media(max-width:1000px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .players-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .analysis-detail{grid-template-columns:280px minmax(0,1fr)}
+}
+@media(max-width:800px){
+  .admin-layout{grid-template-columns:1fr}
+  .admin-nav{display:grid;grid-template-columns:repeat(3,1fr)}
+  .admin-nav button{text-align:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .analysis-detail{grid-template-columns:1fr}
+  .profile-card{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px}
+  .profile-photo{height:180px}
+}
+@media(max-width:650px){
+  header{height:61px;padding:0 4%}
+  .brand-logo{width:34px;height:34px}
+  .logo-text{font-size:12px}
+  .actions .btn{padding:8px 9px;font-size:9px}
+  .hero{min-height:86vh;min-height:86svh;padding:40px 17px}
+  .hero-logo{width:115px;height:115px}
+  .hero h1{font-size:43px;letter-spacing:-1.5px}
+  .section{padding:30px 4% 55px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .product{border-radius:13px}
+  .product-image{padding:7px}
+  .product-info{padding:10px}
+  .product-info h3{font-size:12px}
+  .description{font-size:9px}
+  .price{font-size:15px}
+  .product-info .btn{font-size:10px;padding:10px 5px}
+  .players-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .player-card{border-radius:13px}
+  .player-info{padding:10px}
+  .player-name{font-size:12px}
+  .profile-card{display:block}
+  .profile-photo{height:auto}
+  #productDetailContent{grid-template-columns:1fr}
+  .detail-image{min-height:330px;height:47vh}
+  .detail-content{padding:22px}
+  .detail-content h2{font-size:26px}
+  .modal{padding:18px}
+  .number-grid{grid-template-columns:repeat(5,1fr)}
+  .size-grid{gap:5px}
+  .size-box{padding:7px 3px}
+  .size-box span{font-size:9px}
+  .order-status-actions button{font-size:9px}
+  .match-meta{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
-
 </head>
 
 <body>
-
-<div class="app">
-
 <header>
-
-  <div class="brand">NE<span>X</span>US</div>
-
-  <div class="avatar" id="avatar">N</div>
-
+  <div class="brand">
+    <img id="headerLogo" class="brand-logo" alt="AZMOUR FOOTBALL ACADEMY">
+    <div class="logo-text">AZMOUR FOOTBALL ACADEMY<span>OFFICIAL STORE & ANALYSIS</span></div>
+  </div>
+  <div class="actions">
+    <button class="btn outline small" onclick="showPage('home')">HOME</button>
+    <button class="btn outline small" onclick="showPage('analysis')">ANALYSIS</button>
+    <button class="btn small" onclick="openAdmin()">ADMIN</button>
+  </div>
 </header>
 
-<section id="home" class="page active">
-
-  <div class="eyebrow" id="todayLabel">YOUR PERSONAL SPACE</div>
-
-  <h1 id="greeting">أهلاً بك</h1>
-
-  <p>كل شيء مهم لك، في مكان واحد.</p>
-
-  <div class="hero">
-
-    <div class="eyebrow">YOUR CURRENT BALANCE</div>
-
-    <div class="big" id="homeBalance">0.000 DT</div>
-
-    <div class="row">
-
-      <span class="small">رصيدك الحالي</span>
-
-      <button class="btn secondary smallbtn" onclick="showPage('pocket')">إدارة الرصيد ↗</button>
-
+<main>
+<section id="homePage" class="hero">
+  <div class="hero-content">
+    <img id="heroLogo" class="hero-logo hidden" alt="AZMOUR FOOTBALL ACADEMY">
+    <div class="eyebrow" id="heroTag">AZMOUR FOOTBALL ACADEMY</div>
+    <h1 id="heroTitle">AZMOUR <span>FOOTBALL ACADEMY</span></h1>
+    <p id="heroDescription">Official academy store and player performance analysis.</p>
+    <div class="hero-buttons">
+      <button class="btn" onclick="showPage('shop')">OFFICIAL STORE</button>
+      <button class="btn outline" onclick="showPage('analysis')">PLAYER ANALYSIS</button>
     </div>
-
   </div>
-
-  <div class="grid">
-
-    <div class="stat"><div class="eyebrow">MISSIONS</div><div class="num" id="homeMissions">0</div><div class="small">مهام غير مكتملة</div></div>
-
-    <div class="stat"><div class="eyebrow">PISTA HR</div><div class="num" id="homeKm">81 km</div><div class="small">آخر قراءة للعداد</div></div>
-
-  </div>
-
-  <div class="card">
-
-    <div class="row"><h2>مساحة سريعة</h2><span class="tag">NEXUS</span></div>
-
-    <div class="grid">
-
-      <button class="btn secondary full" onclick="showPage('missions')">＋ مهمة جديدة</button>
-
-      <button class="btn secondary full" onclick="showPage('motor')">🏍️ دراجتي</button>
-
-      <button class="btn secondary full" onclick="showPage('pocket')">＋ حركة مالية</button>
-
-      <button class="btn secondary full" onclick="showPage('ai')">✦ AI HELP</button>
-
-    </div>
-
-  </div>
-
-  <div class="card">
-
-    <div class="row"><h2>تذكير الدراجة</h2><span class="tag">PISTA HR</span></div>
-
-    <div id="homeMotorReminder" class="muted">أضف هدف صيانة لتظهر تذكيراتك هنا.</div>
-
-    <button class="btn secondary full" style="margin-top:12px" onclick="showPage('motor')">فتح لوحة الدراجة</button>
-
-  </div>
-
 </section>
 
-<section id="pocket" class="page">
-
-  <div class="eyebrow">PERSONAL FINANCE</div><h1>Pocket</h1>
-
-  <p>تابع رصيدك ومداخيلك ومصاريفك.</p>
-
-  <div class="hero">
-
-    <div class="eyebrow">CURRENT BALANCE</div>
-
-    <div class="big" id="pocketBalance">0.000 DT</div>
-
-    <div class="grid">
-
-      <div><div class="small">إجمالي الدخل</div><strong id="incomeTotal">0 DT</strong></div>
-
-      <div><div class="small">إجمالي المصروف</div><strong id="expenseTotal">0 DT</strong></div>
-
-    </div>
-
-  </div>
-
-  <div class="card">
-
-    <h2>إضافة حركة مالية</h2>
-
-    <div class="field"><label>نوع الحركة</label><select id="moneyType"><option value="income">دخل</option><option value="expense">مصروف</option></select></div>
-
-    <div class="field"><label>المبلغ (DT)</label><input id="moneyAmount" type="number" min="0.001" step="0.001" placeholder="مثال: 20"></div>
-
-    <div class="field"><label>الوصف</label><input id="moneyDesc" placeholder="مثال: مصروف يومي"></div>
-
-    <button class="btn full" onclick="addMoney()">حفظ الحركة</button>
-
-  </div>
-
-  <div class="card"><div class="row"><h2>الهدف المالي</h2><span class="tag" id="goalPercent">0%</span></div>
-
-    <div class="field"><label>هدفي (DT)</label><input id="moneyGoal" type="number" min="0" placeholder="مثال: 500"></div>
-
-    <div class="progress"><span id="goalProgress"></span></div>
-
-    <div class="small" id="goalInfo">حدّد هدفًا ماليًا لتتبّع تقدمك.</div>
-
-    <button class="btn secondary full" onclick="saveGoal()">حفظ الهدف</button>
-
-  </div>
-
-  <div class="card"><h2>سجل الحركات</h2><div id="moneyList"></div></div>
-
+<section id="shopPage" class="section hidden">
+  <div class="heading"><div><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2 id="shopTitle">OFFICIAL STORE</h2></div><button class="btn outline small" onclick="showPage('home')">BACK HOME</button></div>
+  <p id="shopDescription" class="muted"></p>
+  <div id="productsGrid" class="products"></div>
 </section>
 
-<section id="missions" class="page">
-
-  <div class="eyebrow">PLAN YOUR TIME</div><h1>Missions</h1>
-
-  <p>مهامك ومواعيدك وتذكيراتك في مكان واحد.</p>
-
-  <div class="card">
-
-    <h2 id="missionFormTitle">إضافة مهمة</h2>
-
-    <div class="field"><label>اسم المهمة</label><input id="missionName" placeholder="مثال: مراجعة الدرس"></div>
-
-    <div class="field"><label>الوصف</label><textarea id="missionDesc" placeholder="تفاصيل اختيارية"></textarea></div>
-
-    <div class="grid">
-
-      <div class="field"><label>التاريخ</label><input id="missionDate" type="date"></div>
-
-      <div class="field"><label>الوقت</label><input id="missionTime" type="time" value="18:00"></div>
-
-    </div>
-
-    <div class="field"><label>التكلفة الاختيارية (DT)</label><input id="missionCost" type="number" min="0" step="0.001" placeholder="0"></div>
-
-    <div class="actions"><button class="btn" onclick="saveMission()">حفظ المهمة</button><button class="btn secondary" onclick="cancelMissionEdit()">إلغاء التعديل</button></div>
-
-    <input id="missionEditId" type="hidden">
-
-  </div>
-
-  <div class="row"><h2>مهامي</h2><span class="tag" id="missionCount">0</span></div>
-
-  <div id="missionList"></div>
-
+<section id="analysisPage" class="section hidden">
+  <div class="heading"><div><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2>PLAYER ANALYSIS</h2></div><button class="btn outline small" onclick="showPage('home')">BACK HOME</button></div>
+  <p class="muted">Follow player profiles, attendance and performance statistics.</p>
+  <div id="upcomingMatches"></div>
+  <div id="playersGrid" class="players-grid"></div>
 </section>
 
-<section id="motor" class="page">
-
-  <div class="eyebrow">YOUR MOTORCYCLE DASHBOARD</div>
-
-  <h1>دراجتي</h1>
-
-  <p>PISTA HR — سجل العداد، تابع الصيانة واستهلاك البنزين.</p>
-
-  <div class="motor-hero">
-
-    <div class="motor-logo">PERSONAL VEHICLE <strong>PISTA HR</strong></div>
-
-    <div class="row" style="margin-top:15px">
-
-      <div><div class="eyebrow">LAST ODOMETER</div><div class="odometer" id="motorCurrentKm">81 <span class="unit">km</span></div></div>
-
-      <div style="text-align:left"><div class="eyebrow">LAST PHOTO</div><div id="motorLastDate" style="font-weight:800;margin-top:9px">لم تسجّل بعد</div></div>
-
-    </div>
-
-    <div class="small">آخر قراءة مسجلة وليست قراءة مباشرة من الدراجة.</div>
-
+<section id="adminPage" class="section hidden">
+  <div class="heading"><div><div class="eyebrow">PRIVATE AREA</div><h2>ADMIN PANEL</h2></div><button class="btn outline small" onclick="logout()">LOG OUT</button></div>
+  <div id="connectionNotice" class="notice"></div>
+  <div class="admin-layout">
+    <nav class="admin-nav">
+      <button class="btn outline active" data-tab="dashboard" onclick="openTab('dashboard')">Dashboard</button>
+      <button class="btn outline" data-tab="products" onclick="openTab('products')">Products</button>
+      <button class="btn outline" data-tab="orders" onclick="openTab('orders')">Orders</button>
+      <button class="btn outline" data-tab="analysis" onclick="openTab('analysis')">Analysis</button>
+      <button class="btn outline" data-tab="matches" onclick="openTab('matches')">MATCH</button>
+      <button class="btn outline" data-tab="customize" onclick="openTab('customize')">Customize</button>
+      <button class="btn outline" data-tab="settings" onclick="openTab('settings')">Settings</button>
+    </nav>
+    <div id="adminContent" class="admin-content"></div>
   </div>
-
-  <div class="grid">
-
-    <div class="stat"><div class="eyebrow">TOTAL DISTANCE</div><div class="num" id="motorTotalKm">81 km</div><div class="small">المسافة منذ أول تسجيل</div></div>
-
-    <div class="stat"><div class="eyebrow">FUEL AVERAGE</div><div class="num" id="motorFuelAverage">—</div><div class="small">لتر / 100 كم</div></div>
-
-  </div>
-
-  <div class="card">
-
-    <h2>📸 تسجيل عداد اليوم</h2>
-
-    <p class="small">صوّر العداد من هاتفك، ثم أدخل رقم ODO الظاهر في الصورة. لا يقرأ التطبيق الرقم تلقائيًا؛ أدخله يدويًا للتأكد من صحته.</p>
-
-    <div class="photo-box">
-
-      <label>صورة العداد</label>
-
-      <input id="motorPhoto" type="file" accept="image/*" capture="environment">
-
-      <img id="motorPhotoPreview" alt="معاينة صورة العداد" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin-top:12px">
-
-    </div>
-
-    <div class="field"><label>قراءة ODO الحالية (km)</label><input id="motorOdoInput" type="number" min="0" step="0.1" placeholder="مثال: 81"></div>
-
-    <div class="field"><label>ملاحظة اختيارية</label><input id="motorOdoNote" placeholder="مثال: قبل الانطلاق"></div>
-
-    <button class="btn full" onclick="saveOdometer()">حفظ قراءة اليوم</button>
-
-    <div class="notice">الصورة والقراءات محفوظة محليًا على هذا الجهاز. تجنّب مسح بيانات المتصفح حتى لا تفقد السجل.</div>
-
-  </div>
-
-  <div class="card">
-
-    <h2>🎯 تذكير عند مسافة محددة</h2>
-
-    <p class="small">أنشئ تذكيرًا مثل انتهاء rodage أو تغيير الزيت أو فحص الإطارات، وسيظهر تقدمك حتى تصل إلى المسافة المحددة.</p>
-
-    <div class="field"><label>اسم التذكير</label><input id="serviceName" placeholder="مثال: نهاية rodage"></div>
-
-    <div class="field"><label>عند قراءة العداد (km)</label><input id="serviceTarget" type="number" min="0" step="1" placeholder="مثال: 500"></div>
-
-    <div class="field"><label>ملاحظة / ما الذي تريد فعله؟</label><input id="serviceNote" placeholder="مثال: مراجعة دليل الدراجة"></div>
-
-    <button class="btn full" onclick="addServiceReminder()">＋ إضافة تذكير</button>
-
-    <div id="serviceList"></div>
-
-  </div>
-
-  <div class="card">
-
-    <h2>⛽ استهلاك البنزين</h2>
-
-    <p class="small">للحصول على تقدير أدق، سجّل كمية البنزين المضافة والمسافة عند التعبئة. إذا لم تكن التعبئة من خزان ممتلئ إلى ممتلئ، فالنتيجة تقريبية.</p>
-
-    <div class="grid">
-
-      <div class="field"><label>العداد وقت التعبئة (km)</label><input id="fuelOdo" type="number" min="0" step="0.1" placeholder="مثال: 150"></div>
-
-      <div class="field"><label>كمية البنزين (L)</label><input id="fuelLiters" type="number" min="0.01" step="0.01" placeholder="مثال: 3.5"></div>
-
-    </div>
-
-    <div class="grid">
-
-      <div class="field"><label>المبلغ المدفوع (DT)</label><input id="fuelCost" type="number" min="0" step="0.001" placeholder="اختياري"></div>
-
-      <div class="field"><label>نوع التعبئة</label><select id="fuelFull"><option value="yes">خزان ممتلئ</option><option value="no">تعبئة جزئية</option></select></div>
-
-    </div>
-
-    <button class="btn full" onclick="addFuelLog()">حفظ التعبئة</button>
-
-    <hr>
-
-    <div class="grid">
-
-      <div class="stat"><div class="small">إجمالي اللترات المسجلة</div><div class="num" id="fuelTotalLiters">0 L</div></div>
-
-      <div class="stat"><div class="small">إجمالي المصروف</div><div class="num" id="fuelTotalCost">0 DT</div></div>
-
-    </div>
-
-    <div id="fuelList"></div>
-
-  </div>
-
-  <div class="card">
-
-    <h2>📊 سجل العداد</h2>
-
-    <div id="odometerHistory"></div>
-
-  </div>
-
-  <div class="card">
-
-    <h2>⚙️ إعدادات الدراجة</h2>
-
-    <div class="field"><label>اسم الدراجة</label><input id="bikeName" placeholder="PISTA HR"></div>
-
-    <div class="field"><label>قراءة العداد عند بداية المتابعة (km)</label><input id="bikeStartKm" type="number" min="0" step="0.1"></div>
-
-    <div class="field"><label>هدف يومي للتصوير (اختياري)</label><select id="dailyPhotoReminder"><option value="yes">ذكّرني داخل التطبيق</option><option value="no">لا تعرض تذكيرًا يوميًا</option></select></div>
-
-    <button class="btn secondary full" onclick="saveBikeSettings()">حفظ الإعدادات</button>
-
-    <p class="small">التذكير اليومي يظهر عند فتح التطبيق، ولا يمكن لصفحة HTML وحدها ضمان إرسال إشعار iPhone وهي مغلقة.</p>
-
-  </div>
-
 </section>
+</main>
 
-<section id="ai" class="page">
+<footer id="footerText">AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE</footer>
 
-  <div class="eyebrow">YOUR PROMPT ASSISTANT</div><h1>AI HELP</h1>
-
-  <p>حوّل فكرتك إلى prompt واضح جاهز للنسخ إلى أداة الذكاء الاصطناعي التي تستخدمها.</p>
-
-  <div class="card">
-
-    <div class="field"><label>ماذا تريد أن تنجز؟</label><textarea id="aiGoal" placeholder="اشرح فكرتك بالتفصيل..."></textarea></div>
-
-    <div class="field"><label>نوع النتيجة</label><select id="aiType"><option>خطة عملية</option><option>كود HTML كامل</option><option>تصميم واجهة تطبيق</option><option>فيديو إبداعي</option><option>دراسة مشروع</option><option>شرح درس</option><option>مقارنة خيارات</option></select></div>
-
-    <div class="field"><label>اللغة</label><select id="aiLang"><option>العربية</option><option>Français</option><option>English</option></select></div>
-
-    <div class="field"><label>قيود أو تفاصيل إضافية</label><textarea id="aiLimits" placeholder="مثال: مجاني تمامًا، مناسب للهاتف، دون API..."></textarea></div>
-
-    <button class="btn full" onclick="generatePrompt()">إنشاء prompt</button>
-
-    <div class="field"><label>النتيجة</label><textarea id="aiOutput" placeholder="سيظهر prompt هنا..."></textarea></div>
-
-    <button class="btn secondary full" onclick="copyPrompt()">نسخ النص</button>
-
-  </div>
-
-</section>
-
-<section id="profile" class="page">
-
-  <div class="eyebrow">ABOUT YOU</div><h1>Profile</h1>
-
-  <p>خصّص تجربتك واحفظ معلوماتك على هذا الجهاز.</p>
-
-  <div class="card">
-
-    <div class="field"><label>الاسم الذي تريد ظهوره</label><input id="profileName" placeholder="اسمك"></div>
-
-    <div class="field"><label>أهم هدف لديك حاليًا</label><textarea id="profileGoal" placeholder="ما الذي تريد تحقيقه؟"></textarea></div>
-
-    <div class="field"><label>مجالات اهتمامك</label><input id="profileInterests" placeholder="مثال: الدراسة، المشاريع، التقنية"></div>
-
-    <button class="btn full" onclick="saveProfile()">حفظ الملف الشخصي</button>
-
-  </div>
-
-  <div class="card"><h2>ملخصك</h2><div id="profileSummary" class="muted">أضف معلوماتك لتظهر هنا.</div></div>
-
-</section>
-
-<section id="settings" class="page">
-
-  <div class="eyebrow">PREFERENCES</div><h1>Settings</h1>
-
-  <div class="card">
-
-    <h2>البيانات</h2>
-
-    <p>يمكنك تصدير نسخة احتياطية أو استرجاع نسخة محفوظة سابقًا.</p>
-
-    <button class="btn full" onclick="exportBackup()">تصدير نسخة احتياطية</button>
-
-    <div class="field"><label>استرجاع نسخة JSON</label><input id="backupFile" type="file" accept=".json,application/json"></div>
-
-    <button class="btn secondary full" onclick="importBackup()">استرجاع النسخة</button>
-
-  </div>
-
-  <div class="card">
-
-    <h2>معلومات التطبيق</h2>
-
-    <div class="item row"><span>الإصدار</span><strong>2.0</strong></div>
-
-    <div class="item row"><span>التخزين</span><span class="small">على الجهاز</span></div>
-
-    <div class="item row"><span>قسم الدراجة</span><strong>PISTA HR</strong></div>
-
-  </div>
-
-  <div class="card">
-
-    <h2>إعادة التعيين</h2>
-
-    <p>سيؤدي ذلك إلى حذف بيانات NEXUS المحلية، بما فيها سجل الدراجة.</p>
-
-    <button class="btn danger full" onclick="resetAll()">حذف جميع البيانات</button>
-
-  </div>
-
-</section>
-
+<div id="passwordOverlay" class="overlay hidden">
+  <form class="modal" onsubmit="login(event)">
+    <h2>ADMIN ACCESS</h2><p class="muted">Enter your academy administrator password.</p>
+    <div class="field"><label>PASSWORD</label><input id="passwordInput" type="password" required autocomplete="current-password"></div>
+    <div class="row"><button class="btn outline" type="button" onclick="closePassword()">CANCEL</button><button class="btn" type="submit">ENTER</button></div>
+  </form>
 </div>
 
-<nav class="nav">
+<div id="orderOverlay" class="overlay hidden">
+  <form class="modal" onsubmit="submitOrder(event)">
+    <h2>PLACE YOUR ORDER</h2><p id="orderSummary" class="muted"></p>
+    <div id="sizeField" class="field hidden"><label>SIZE *</label><select id="customerSize" onchange="updateOrderAvailability()"></select></div>
+    <div id="numberField" class="field hidden"><label>PLAYER NUMBER *</label><div id="numberSelector" class="number-grid"></div><input id="customerNumber" type="hidden"></div>
+    <div class="field"><label>FULL NAME *</label><input id="customerName" maxlength="100" required autocomplete="name"></div>
+    <div class="field"><label>PHONE NUMBER *</label><input id="customerPhone" type="tel" maxlength="30" required autocomplete="tel"></div>
+    <div class="field"><label>DELIVERY ADDRESS *</label><textarea id="customerAddress" maxlength="500" required autocomplete="street-address"></textarea></div>
+    <div class="field"><label>QUANTITY *</label><input id="customerQuantity" type="number" min="1" step="1" value="1" required></div>
+    <div id="orderStockInfo" class="stock"></div>
+    <div class="field"><label>PLAYER NAME (OPTIONAL)</label><input id="customerPlayerName" maxlength="80" placeholder="Nom du joueur"></div>
+    <div class="field"><label>NOTES (OPTIONAL)</label><textarea id="customerNotes" maxlength="500"></textarea></div>
+    <div class="row"><button class="btn outline" type="button" onclick="closeOrder()">CANCEL</button><button class="btn" type="submit">CONFIRM ORDER</button></div>
+  </form>
+</div>
 
-  <button class="active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>الرئيسية</button>
-
-  <button data-page="pocket" onclick="showPage('pocket')"><span class="ico">◈</span>Pocket</button>
-
-  <button data-page="missions" onclick="showPage('missions')"><span class="ico">✓</span>Missions</button>
-
-  <button data-page="motor" onclick="showPage('motor')"><span class="ico">🏍</span>PISTA HR</button>
-
-  <button data-page="settings" onclick="showPage('settings')"><span class="ico">⚙</span>Settings</button>
-
-</nav>
-
-<div id="toast"></div>
+<div id="productDetailOverlay" class="overlay hidden" onclick="if(event.target===this)closeProductDetails()"><div class="modal product-modal"><div id="productDetailContent"></div></div></div>
+<div id="playerDetailOverlay" class="overlay hidden" onclick="if(event.target===this)closePlayerDetails()"><div class="modal product-modal"><div id="playerDetailContent"></div></div></div>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
 
 <script>
+/* AZMOUR FOOTBALL ACADEMY — Firebase + LocalStorage */
+const STAFF_PASSWORD="AZMOUR 2026";
+const SIZES=["S","M","L","XL","XXL"];
+const PLAYER_TRAITS=["المنقذ","المنضبط","صانع اللعب","الهداف","حارس المرمى","المتصدي","المتميز","المهاري","السريع","الذكي","الأيقوني"];
+const PLAYER_WEAKNESSES=["انضباط أكثر","التزام","رؤية للملعب","أنانية","ضعف التسديد","ضعف التمرير","إساءة لزميل","عقوبات"];
 
-"use strict";
+const firebaseConfig={
+  apiKey:"AIzaSyBg7mf9-RghLNKwspal_2d9jKHG4VMHy-w",
+  authDomain:"vyro-7d190.firebaseapp.com",
+  databaseURL:"https://vyro-7d190-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"vyro-7d190",
+  storageBucket:"vyro-7d190.firebasestorage.app",
+  messagingSenderId:"377590792321",
+  appId:"1:377590792321:web:f15a244aa0db16a7884d80",
+  measurementId:"G-QSB0BL3ECE"
+};
+const SDK="https://www.gstatic.com/firebasejs/10.14.1/";
+const configured=firebaseConfig.apiKey.startsWith("AIza")&&!firebaseConfig.projectId.startsWith("PASTE_")&&!firebaseConfig.databaseURL.startsWith("PASTE_")&&!firebaseConfig.storageBucket.startsWith("PASTE_");
 
-const KEY="nexus_pista_hr_v2";
-
+const defaults={
+  settings:{heroTag:"AZMOUR FOOTBALL ACADEMY",heroTitle:"AZMOUR FOOTBALL ACADEMY",heroDescription:"Official academy store and player performance analysis.",shopTitle:"OFFICIAL STORE",shopDescription:"Official products of Azmour Football Academy.",footerText:"AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE",currency:"TND",academyLogo:""},
+  products:[],orders:[],players:[],matches:[]
+};
+let state=JSON.parse(JSON.stringify(defaults));
+let db=null,storage=null,cloudReady=false,loggedIn=false,activeTab="dashboard";
+let editingProduct=null,editingPlayer=null,editingMatch=null,selectedProduct=null,toastTimer=null;
 const $=id=>document.getElementById(id);
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function imageURL(v){if(!v)return "";if(String(v).startsWith("data:image/"))return String(v);try{const u=new URL(v,location.href);if(["https:","http:"].includes(u.protocol))return u.href}catch(e){}return ""}
+function money(v){return (Number(v)||0).toLocaleString(undefined,{maximumFractionDigits:3})+" "+(state.settings.currency||"TND")}
+function normalizeSizes(p){const out={};SIZES.forEach(s=>out[s]=Math.max(0,Math.floor(Number(p?.sizes?.[s])||0)));return out}
+function stockOf(p){return Object.values(normalizeSizes(p)).reduce((a,b)=>a+b,0)}
+function stockForSize(p,size){return normalizeSizes(p)[size]||0}
+function sizeSummary(p){const s=normalizeSizes(p);return SIZES.filter(x=>s[x]>0).map(x=>`${x}: ${s[x]}`).join(" · ")}
+function normalizeProduct(p){const copy={...p};if(!copy.sizes||typeof copy.sizes!=="object"){copy.legacyStock=Math.max(0,Math.floor(Number(copy.stock)||0));copy.sizes=normalizeSizes({})}else copy.sizes=normalizeSizes(copy);return copy}
+function normalizePlayer(p){return {...p,traits:Array.isArray(p.traits)?p.traits:[],weaknesses:Array.isArray(p.weaknesses)?p.weaknesses:[],trend:["up","down","stable"].includes(p.trend)?p.trend:"stable",stats:p.stats&&typeof p.stats==="object"?p.stats:{}}}
+function normalizeState(d){return {settings:{...defaults.settings,...(d?.settings||{})},products:Array.isArray(d?.products)?d.products.map(normalizeProduct):[],orders:Array.isArray(d?.orders)?d.orders:[],players:Array.isArray(d?.players)?d.players.map(normalizePlayer):[],matches:Array.isArray(d?.matches)?d.matches:[]}}
+function notify(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3000)}
+function saveLocal(){try{localStorage.setItem("azmour_academy_store",JSON.stringify(state))}catch(e){notify("Storage is full. Use smaller images.")}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem("azmour_academy_store")||"null");if(d)state=normalizeState(d)}catch(e){}}
+async function saveState(){state=normalizeState(state);saveLocal();renderStore();renderPlayers();renderUpcomingMatches();if(cloudReady){try{await db.ref("azmourAcademy").set(state)}catch(e){console.error(e);notify("Cloud save failed.")}}updateNotice()}
 
-const today=()=>new Date().toISOString().slice(0,10);
+function renderSettings(){
+  const s=state.settings;
+  $("heroTag").textContent=s.heroTag;
+  $("heroTitle").innerHTML=esc(s.heroTitle).replace(/FOOTBALL ACADEMY/,'<span>FOOTBALL ACADEMY</span>');
+  $("heroDescription").textContent=s.heroDescription;$("shopTitle").textContent=s.shopTitle;$("shopDescription").textContent=s.shopDescription;$("footerText").textContent=s.footerText;
+  document.title=(s.heroTitle||"AZMOUR FOOTBALL ACADEMY")+" | Official Academy";
+  const logo=imageURL(s.academyLogo),headerLogo=$("headerLogo"),heroLogo=$("heroLogo");
+  if(logo){headerLogo.src=logo;headerLogo.classList.add("show");heroLogo.src=logo;heroLogo.classList.remove("hidden")}
+  else{headerLogo.classList.remove("show");heroLogo.classList.add("hidden")}
+}
+function showPage(page){
+  $("homePage").classList.toggle("hidden",page!=="home");$("shopPage").classList.toggle("hidden",page!=="shop");$("analysisPage").classList.toggle("hidden",page!=="analysis");$("adminPage").classList.toggle("hidden",page!=="admin");
+  if(page==="shop")renderStore();if(page==="analysis"){renderPlayers();renderUpcomingMatches()}if(page==="admin"&&loggedIn)renderAdmin();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function openAdmin(){if(loggedIn){showPage("admin");return}$("passwordInput").value="";$("passwordOverlay").classList.remove("hidden");setTimeout(()=>$("passwordInput").focus(),100)}
+function closePassword(){$("passwordOverlay").classList.add("hidden")}
+function login(e){e.preventDefault();if($("passwordInput").value!==STAFF_PASSWORD){notify("Incorrect password.");return}loggedIn=true;closePassword();showPage("admin");notify("Welcome to AZMOUR admin.")}
+function logout(){loggedIn=false;editingProduct=null;editingPlayer=null;editingMatch=null;showPage("home")}
 
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+/* STORE */
+function renderStore(){
+  renderSettings();const list=state.products.filter(p=>p&&p.active!==false);
+  $("productsGrid").innerHTML=list.length?list.map(p=>{
+    const totalStock=stockOf(p),sold=totalStock<=0,stockClass=sold?"sold":totalStock<=3?"low":"";
+    const stockText=sold?"OUT OF STOCK":totalStock<=3?`ONLY ${totalStock} LEFT`:`${totalStock} AVAILABLE`;
+    const img=imageURL(p.image),promo=p.promo===true?`<div><span class="promo-old">${money(p.oldPrice)}</span><span class="promo-new">${money(p.price)}</span></div>`:`<div class="price">${money(p.price)}</div>`;
+    return `<article class="product"><div class="product-image" onclick="openProductDetails('${esc(p.id)}')">${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">`:`<div style="width:100%;height:100%;display:grid;place-items:center;color:#697585;font-size:10px;letter-spacing:1px">PRODUCT IMAGE</div>`}</div><div class="product-info"><h3>${esc(p.name)}</h3><div class="description">${esc(p.description||"")}</div>${promo}<div class="stock ${stockClass}">${stockText}</div>${sizeSummary(p)?`<div class="sizes-mini">SIZES · ${esc(sizeSummary(p))}</div>`:""}<button class="btn ${sold?"outline":""}" ${sold?"disabled":""} onclick="openOrder('${esc(p.id)}')">${sold?"SOLD OUT":"ORDER NOW"}</button></div></article>`;
+  }).join(""):`<div class="empty">No products available yet.</div>`;
+}
+function openProductDetails(id){
+  const p=state.products.find(x=>x.id===id&&x.active!==false);if(!p){notify("Product unavailable.");return}
+  const totalStock=stockOf(p),img=imageURL(p.image);
+  const priceHTML=p.promo===true?`<div><span class="promo-old">${money(p.oldPrice)}</span><span class="promo-new">${money(p.price)}</span></div>`:`<div class="detail-price">${money(p.price)}</div>`;
+  const sizesHTML=p.enableSizes?`<div style="margin:22px 0"><div class="eyebrow" style="margin-bottom:9px">AVAILABLE SIZES</div><div style="display:flex;gap:7px;flex-wrap:wrap">${SIZES.map(s=>`<span style="border:1px solid #293544;background:#090d12;padding:8px 12px;border-radius:9px;font-size:10px;font-weight:900">${s} · ${stockForSize(p,s)}</span>`).join("")}</div></div>`:"";
+  $("productDetailContent").innerHTML=`<div class="detail-image"><button class="close-detail" onclick="closeProductDetails()">×</button>${img?`<img src="${esc(img)}" alt="${esc(p.name)}">`:`<div style="color:#687587;font-size:10px">PRODUCT IMAGE</div>`}</div><div class="detail-content"><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2>${esc(p.name)}</h2>${priceHTML}<div class="stock ${totalStock<=0?"sold":totalStock<=3?"low":""}">${totalStock<=0?"OUT OF STOCK":`${totalStock} AVAILABLE`}</div><div class="detail-description">${esc(p.description||"Official Azmour Football Academy product.")}</div>${sizesHTML}${p.enableNumber?`<div style="margin:18px 0;color:#8793a3;font-size:10px">PLAYER NUMBER AVAILABLE</div>`:""}${p.enablePlayerName?`<div style="margin:18px 0;color:#8793a3;font-size:10px">NOM DE JOUEUR AVAILABLE</div>`:""}<button class="btn ${totalStock<=0?"outline":""}" style="width:100%" ${totalStock<=0?"disabled":""} onclick="closeProductDetails();openOrder('${esc(p.id)}')">${totalStock<=0?"SOLD OUT":"ORDER THIS PRODUCT"}</button></div>`;
+  $("productDetailOverlay").classList.remove("hidden");
+}
+function closeProductDetails(){$("productDetailOverlay").classList.add("hidden")}
 
-const num=v=>Number(v)||0;
+/* ORDER */
+function openOrder(id){
+  const p=state.products.find(x=>x.id===id);if(!p||p.active===false||stockOf(p)<=0){notify("Product unavailable.");return}
+  selectedProduct=id;$("orderSummary").textContent=p.name+" — "+money(p.price);
+  ["customerName","customerPhone","customerAddress","customerNotes","customerPlayerName"].forEach(id=>$(id).value="");
+  $("customerQuantity").value="1";$("customerNumber").value="";setupSizeSelector(p);setupNumberSelector(p);updateOrderAvailability();$("orderOverlay").classList.remove("hidden");
+}
+function setupSizeSelector(p){
+  const field=$("sizeField"),select=$("customerSize");if(!p.enableSizes){field.classList.add("hidden");select.innerHTML="";return}
+  field.classList.remove("hidden");select.innerHTML=`<option value="">SELECT SIZE</option>`+SIZES.map(s=>`<option value="${s}" ${stockForSize(p,s)<=0?"disabled":""}>${s} — ${stockForSize(p,s)} available</option>`).join("");
+}
+function setupNumberSelector(p){
+  const field=$("numberField"),grid=$("numberSelector");if(!p.enableNumber){field.classList.add("hidden");grid.innerHTML="";return}
+  field.classList.remove("hidden");const disabledNumbers=Array.isArray(p.disabledNumbers)?p.disabledNumbers:[];
+  grid.innerHTML=Array.from({length:99},(_,i)=>i+1).map(n=>{const disabled=disabledNumbers.includes(n);return `<button type="button" class="number-option ${disabled?"disabled":""}" ${disabled?"disabled":""} onclick="choosePlayerNumber(${n})">${n}</button>`}).join("");
+}
+function choosePlayerNumber(n){$("customerNumber").value=String(n);document.querySelectorAll(".number-option").forEach(btn=>btn.classList.toggle("active",Number(btn.textContent.trim())===n))}
+function updateOrderAvailability(){
+  const p=state.products.find(x=>x.id===selectedProduct);if(!p)return;let available=stockOf(p);
+  if(p.enableSizes){const size=$("customerSize").value;if(!size){$("orderStockInfo").textContent="Choose a size first.";$("customerQuantity").max="0";return}available=stockForSize(p,size)}
+  $("customerQuantity").max=String(available);$("orderStockInfo").textContent=available>0?`${available} available`:"This option is out of stock.";
+}
+async function submitOrder(e){
+  e.preventDefault();const p=state.products.find(x=>x.id===selectedProduct);if(!p||p.active===false){notify("Product unavailable.");return}
+  const size=p.enableSizes?$("customerSize").value:"";if(p.enableSizes&&!size){notify("Choose a size.");return}
+  const number=p.enableNumber?Number($("customerNumber").value):null;if(p.enableNumber&&(!number||number<1)){notify("Choose the player number.");return}
+  const disabledNumbers=Array.isArray(p.disabledNumbers)?p.disabledNumbers:[];if(p.enableNumber&&disabledNumbers.includes(number)){notify("This number is not available.");return}
+  const available=p.enableSizes?stockForSize(p,size):stockOf(p),qty=Number($("customerQuantity").value);
+  if(!Number.isInteger(qty)||qty<1||qty>available){notify(`Only ${available} available.`);return}
+  const customer={name:$("customerName").value.trim(),phone:$("customerPhone").value.trim(),address:$("customerAddress").value.trim(),playerName:$("customerPlayerName").value.trim(),notes:$("customerNotes").value.trim()};
+  if(!customer.name||!customer.phone||!customer.address){notify("Complete all required fields.");return}
+  const item={productId:p.id,name:p.name,price:Number(p.price)||0,quantity:qty,size:size||null,playerNumber:number||null,playerName:customer.playerName||null};
+  if(p.enableSizes)p.sizes[size]=stockForSize(p,size)-qty;
+  const order={id:uid(),createdAt:new Date().toISOString(),status:"New",customer,items:[item],total:(Number(p.price)||0)*qty,stockDeducted:true};
+  state.orders.unshift(order);closeOrder();await saveState();notify(cloudReady?"Order submitted successfully.":"Order saved on this device.");showPage("shop");
+}
+function closeOrder(){$("orderOverlay").classList.add("hidden");selectedProduct=null}
 
-const fmt=(v,d=3)=>num(v).toLocaleString("fr-TN",{minimumFractionDigits:0,maximumFractionDigits:d});
-
-const money=v=>fmt(v,3)+" DT";
-
-const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-const defaultData=()=>({
-
- balance:0,transactions:[],goal:0,missions:[],
-
- profile:{name:"",goal:"",interests:""},
-
- bike:{name:"PISTA HR",startKm:81,currentKm:81,lastDate:"",lastPhoto:"",dailyReminder:"yes",readings:[],services:[],fuel:[]}
-
-});
-
-let data=loadData();
-
-function loadData(){
-
- try{
-
-  const raw=localStorage.getItem(KEY);
-
-  if(!raw)return defaultData();
-
-  const d=JSON.parse(raw),base=defaultData();
-
-  return {...base,...d,profile:{...base.profile,...d.profile},bike:{...base.bike,...d.bike,readings:d.bike?.readings||[],services:d.bike?.services||[],fuel:d.bike?.fuel||[]},transactions:d.transactions||[],missions:d.missions||[]};
-
- }catch(e){return defaultData()}
-
+/* ADMIN CORE */
+function updateNotice(){const n=$("connectionNotice");if(n)n.textContent=cloudReady?"CLOUD CONNECTED — products, orders, players and matches are synchronized.":"LOCAL MODE — data is saved on this device. Connect Firebase for cloud synchronization."}
+function openTab(tab){activeTab=tab;document.querySelectorAll(".admin-nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));renderAdmin()}
+function renderAdmin(){
+  if(!loggedIn)return;updateNotice();
+  const content=$("adminContent");
+  if(activeTab==="dashboard")content.innerHTML=renderDashboard();
+  if(activeTab==="products")content.innerHTML=renderProductsAdmin();
+  if(activeTab==="orders")content.innerHTML=renderOrdersAdmin();
+  if(activeTab==="analysis")content.innerHTML=renderAnalysisAdmin();
+  if(activeTab==="matches")content.innerHTML=renderMatchesAdmin();
+  if(activeTab==="customize")content.innerHTML=renderCustomizeAdmin();
+  if(activeTab==="settings")content.innerHTML=renderSettingsAdmin();
+}
+function renderDashboard(){return `<h3>Academy overview</h3><div class="stats"><div class="stat"><span>PLAYERS</span><strong>${state.players.length}</strong></div><div class="stat"><span>PRODUCTS</span><strong>${state.products.length}</strong></div><div class="stat"><span>ORDERS</span><strong>${state.orders.length}</strong></div><div class="stat"><span>MATCHES</span><strong>${state.matches.length}</strong></div></div><div class="notice">Use the menu to manage products, orders, player analysis and match schedules.</div>`}
+function renderProductsAdmin(){
+  return `<div class="heading"><h3>Products</h3><button class="btn small" onclick="productForm()">+ ADD PRODUCT</button></div>${state.products.map(p=>`<div class="admin-product"><img src="${esc(imageURL(p.image))}" alt=""><div class="admin-product-info"><strong>${esc(p.name)}</strong><small>${money(p.price)} · ${stockOf(p)} stock</small></div><div class="admin-product-actions"><button class="btn outline small" onclick="productForm('${esc(p.id)}')">EDIT</button><button class="btn danger small" onclick="deleteProduct('${esc(p.id)}')">DELETE</button></div></div>`).join("")||`<div class="empty">No products yet.</div>`}
+function productForm(id){
+  const p=state.products.find(x=>x.id===id)||{name:"",description:"",price:0,oldPrice:0,image:"",active:true,promo:false,enableSizes:false,enableNumber:false,enablePlayerName:false,sizes:{},disabledNumbers:[]};
+  const html=`<div class="modal" style="width:min(650px,100%)"><h2>${id?"Edit":"Add"} product</h2><div class="field"><label>NAME</label><input id="pfName" value="${esc(p.name)}"></div><div class="field"><label>DESCRIPTION</label><textarea id="pfDescription">${esc(p.description)}</textarea></div><div class="row"><div class="field"><label>PRICE</label><input id="pfPrice" type="number" step=".001" value="${Number(p.price)||0}"></div><div class="field"><label>OLD PRICE</label><input id="pfOldPrice" type="number" step=".001" value="${Number(p.oldPrice)||0}"></div></div><div class="field"><label>IMAGE URL</label><input id="pfImage" value="${esc(p.image)}"></div><div class="check"><input id="pfPromo" type="checkbox" ${p.promo?"checked":""}><label for="pfPromo">Enable promotion</label></div><div class="check"><input id="pfSizes" type="checkbox" ${p.enableSizes?"checked":""}><label for="pfSizes">Enable sizes and stock</label></div><div class="size-grid">${SIZES.map(s=>`<div class="size-box"><span>${s}</span><input id="pfSize${s}" type="number" min="0" value="${stockForSize(p,s)}"></div>`).join("")}</div><div class="check"><input id="pfNumber" type="checkbox" ${p.enableNumber?"checked":""}><label for="pfNumber">Enable player number</label></div><div class="check"><input id="pfPlayerName" type="checkbox" ${p.enablePlayerName?"checked":""}><label for="pfPlayerName">Enable player name</label></div><div class="field"><label>DISABLED NUMBERS (COMMA SEPARATED)</label><input id="pfDisabledNumbers" value="${(p.disabledNumbers||[]).join(",")}"></div><div class="check"><input id="pfActive" type="checkbox" ${p.active!==false?"checked":""}><label for="pfActive">Product active</label></div><div class="row" style="margin-top:18px"><button class="btn outline" onclick="renderAdmin()">CANCEL</button><button class="btn" onclick="saveProduct('${esc(id||"")}')">SAVE PRODUCT</button></div></div>`;
+  openAdminModal(html);
+}
+function saveProduct(id){
+  const p={id:id||uid(),name:$("pfName").value.trim(),description:$("pfDescription").value.trim(),price:Number($("pfPrice").value)||0,oldPrice:Number($("pfOldPrice").value)||0,image:$("pfImage").value.trim(),promo:$("pfPromo").checked,enableSizes:$("pfSizes").checked,enableNumber:$("pfNumber").checked,enablePlayerName:$("pfPlayerName").checked,active:$("pfActive").checked,sizes:{},disabledNumbers:$("pfDisabledNumbers").value.split(",").map(x=>Number(x.trim())).filter(x=>Number.isInteger(x)&&x>0)};
+  SIZES.forEach(s=>p.sizes[s]=Math.max(0,Number($("pfSize"+s).value)||0));
+  if(!p.name){notify("Product name required.");return}const i=state.products.findIndex(x=>x.id===id);if(i>=0)state.products[i]=p;else state.products.push(p);closeAdminModal();saveState().then(()=>{renderAdmin();notify("Product saved.")});
+}
+function deleteProduct(id){if(!confirm("Delete this product?"))return;state.products=state.products.filter(p=>p.id!==id);saveState().then(renderAdmin)}
+function renderOrdersAdmin(){return `<h3>Orders</h3>${state.orders.map(o=>`<div class="order-card"><div class="order-top"><strong>${esc(o.customer?.name||"Customer")}</strong><span class="badge badge-blue">${esc(o.status||"New")}</span></div><div class="order-details">${esc(o.customer?.phone||"")} · ${esc(o.customer?.address||"")}<br>${new Date(o.createdAt||Date.now()).toLocaleString()}</div><div class="order-items">${(o.items||[]).map(i=>`${esc(i.name)} × ${i.quantity} ${i.size||""}`).join("<br>")}<br><b>${money(o.total)}</b></div><div class="order-status-actions"><button class="status-wait" onclick="setOrderStatus('${esc(o.id)}','Processing')">PROCESS</button><button class="status-done" onclick="setOrderStatus('${esc(o.id)}','Completed')">DONE</button><button class="status-reject" onclick="setOrderStatus('${esc(o.id)}','Cancelled')">CANCEL</button></div></div>`).join("")||`<div class="empty">No orders.</div>`}`}
+async function setOrderStatus(id,status){const o=state.orders.find(x=>x.id===id);if(o)o.status=status;await saveState();renderAdmin()}
+function renderAnalysisAdmin(){return `<div class="heading"><h3>Player Analysis</h3><button class="btn small" onclick="playerForm()">+ ADD PLAYER</button></div>${state.players.map(p=>`<div class="player-admin-card"><img class="player-admin-photo" src="${esc(imageURL(p.photo))}"><div class="player-admin-info"><strong>${esc(p.name)}</strong><small>${esc(p.position||"")} · RATE ${calculateRate(p)}</small></div><button class="btn outline small" onclick="playerForm('${esc(p.id)}')">EDIT</button><button class="btn danger small" onclick="deletePlayer('${esc(p.id)}')">DELETE</button></div>`).join("")||`<div class="empty">No players yet.</div>`}`}
+function playerForm(id){
+  const p=normalizePlayer(state.players.find(x=>x.id===id)||{name:"",position:"CM",age:"",photo:"",status:"Active",attendance:"",notes:"",stats:{},traits:[],weaknesses:[],trend:"stable"});
+  const keeper=isGoalkeeper(p.position);
+  const stats=keeper?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]:["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
+  const statHTML=stats.map((s,i)=>`<div class="field"><label>${s.toUpperCase()}</label><input id="ps${i}" type="number" min="0" max="100" value="${Number(p.stats[s])||0}"></div>`).join("");
+  const traitsHTML=PLAYER_TRAITS.map((s,i)=>`<label class="check"><input type="checkbox" id="pt${i}" ${p.traits.includes(s)?"checked":""}>${s}</label>`).join("");
+  const weakHTML=PLAYER_WEAKNESSES.map((s,i)=>`<label class="check"><input type="checkbox" id="pw${i}" ${p.weaknesses.includes(s)?"checked":""}>${s}</label>`).join("");
+  openAdminModal(`<div class="modal" style="width:min(700px,100%)"><h2>${id?"Edit":"Add"} player</h2><div class="field"><label>PLAYER NAME</label><input id="playerName" value="${esc(p.name)}"></div><div class="row"><div class="field"><label>POSITION</label><select id="playerPosition" onchange="refreshPlayerStats()">${["GK","CB","LB","RB","CDM","CM","CAM","LM","RM","LW","RW","ST","CF"].map(x=>`<option ${p.position===x?"selected":""}>${x}</option>`).join("")}</select></div><div class="field"><label>AGE</label><input id="playerAge" type="number" value="${esc(p.age)}"></div></div><div class="field"><label>PHOTO URL</label><input id="playerPhoto" value="${esc(p.photo)}"></div><div class="field"><label>STATUS</label><select id="playerStatus"><option ${p.status==="Active"?"selected":""}>Active</option><option ${p.status==="Injured"?"selected":""}>Injured</option><option ${p.status==="Absent"?"selected":""}>Absent</option></select></div><div class="section-mini-title">PLAYER PERFORMANCE RATINGS</div><div id="playerStatsFields">${statHTML}</div><div class="section-mini-title">PLAYER TRAITS</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${traitsHTML}</div><div class="section-mini-title">PERFORMANCE TREND</div><div class="field"><select id="playerTrend"><option value="up" ${p.trend==="up"?"selected":""}>↑ Improving</option><option value="down" ${p.trend==="down"?"selected":""}>↓ Declining</option><option value="stable" ${p.trend==="stable"?"selected":""}>— Stable</option></select></div><div class="section-mini-title">AREAS TO IMPROVE / DISCIPLINE</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${weakHTML}</div><div class="field"><label>ADDITIONAL NOTES</label><textarea id="playerNotes">${esc(p.notes)}</textarea></div><div class="row"><button class="btn outline" onclick="renderAdmin()">CANCEL</button><button class="btn" onclick="savePlayer('${esc(id||"")}')">SAVE PLAYER</button></div></div>`);
+}
+function refreshPlayerStats(){
+  const pos=$("playerPosition").value,keeper=isGoalkeeper(pos),names=keeper?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]:["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
+  $("playerStatsFields").innerHTML=names.map((s,i)=>`<div class="field"><label>${s.toUpperCase()}</label><input id="ps${i}" type="number" min="0" max="100" value="0"></div>`).join("");
+}
+function savePlayer(id){
+  const pos=$("playerPosition").value,keeper=isGoalkeeper(pos),names=keeper?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]:["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
+  const stats={};names.forEach((s,i)=>stats[s]=clampStat($("ps"+i).value));
+  const traits=PLAYER_TRAITS.filter((s,i)=>$("pt"+i)?.checked),weaknesses=PLAYER_WEAKNESSES.filter((s,i)=>$("pw"+i)?.checked);
+  const p={id:id||uid(),name:$("playerName").value.trim(),position:pos,age:$("playerAge").value,photo:$("playerPhoto").value.trim(),status:$("playerStatus").value,stats,traits,weaknesses,trend:$("playerTrend").value,notes:$("playerNotes").value};
+  if(!p.name){notify("Player name required.");return}const i=state.players.findIndex(x=>x.id===id);if(i>=0)state.players[i]=p;else state.players.push(p);
+  closeAdminModal();saveState().then(()=>{renderAdmin();notify("Player saved.")});
+}
+function clampStat(v){return Math.max(0,Math.min(100,Number(v)||0))}
+function deletePlayer(id){if(!confirm("Delete this player?"))return;state.players=state.players.filter(p=>p.id!==id);saveState().then(renderAdmin)}
+function isGoalkeeper(position){return /^(GK|GOALKEEPER)$/i.test(String(position||"").trim())||String(position||"").includes("حارس")}
+function positionGroup(position){
+  const p=String(position||"").toUpperCase();
+  if(isGoalkeeper(p))return "GK";
+  if(["CB","LB","RB","LCB","RCB","LWB","RWB","DF","DEF"].includes(p)||p.includes("DEF"))return "DEF";
+  if(["ST","CF","LW","RW","LF","RF","ATT"].includes(p)||p.includes("ATT"))return "ATT";
+  return "MID";
+}
+function calculateRate(player){
+  const s=player.stats||{},pos=positionGroup(player.position);let weights={},names=[];
+  if(pos==="GK"){names=["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"];weights=[2.5,2.5,2,2,1,1]}
+  else if(pos==="DEF"){names=["الدفاع","القوة البدنية","التحمل","السرعة","الذكاء","التمرير","التسديد","المراوغة"];weights=[2.5,2,1.7,1.5,1.3,1,0.5,0.5]}
+  else if(pos==="ATT"){names=["التسديد","السرعة","المراوغة","التمرير","القوة البدنية","التحمل","الذكاء","الدفاع"];weights=[2.5,2,2,1.2,1.2,1,1,0.4]}
+  else{names=["التمرير","التسديد","المراوغة","الذكاء","التحمل","السرعة","الدفاع","القوة البدنية"];weights=[2.5,1.5,1.5,1.5,1.2,1.2,0.8,0.8]}
+  let total=0,weightTotal=0;names.forEach((n,i)=>{total+=(Number(s[n])||0)*weights[i];weightTotal+=weights[i]});
+  return weightTotal?Math.round(total/weightTotal):0;
+}
+function trendHTML(p){const t=p.trend||"stable";return t==="up"?`<span class="trend-up trend-mark" title="Improving">↑</span>`:t==="down"?`<span class="trend-down trend-mark" title="Declining">↓</span>`:`<span class="trend-stable trend-mark" title="Stable">—</span>`}
+function renderPlayers(){
+  $("playersGrid").innerHTML=state.players.map(p=>`<article class="player-card" onclick="openPlayerDetails('${esc(p.id)}')"><img class="player-photo" src="${esc(imageURL(p.photo))}" alt=""><div class="player-info"><div class="player-name">${esc(p.name)} <span style="float:right">${trendHTML(p)}</span></div><div class="player-age">${esc(p.position)} · ${esc(p.age||"")} years</div><div class="rate-box"><span class="rate-number">${calculateRate(p)}</span><span class="rate-label">/ 100<br>PLAYER RATE</span></div><div class="trait-list">${(p.traits||[]).slice(0,3).map(t=>`<span class="trait-chip">${esc(t)}</span>`).join("")}</div><div class="attendance"><span class="attendance-dot ${p.status==="Active"?"dot-green":p.status==="Injured"?"dot-orange":"dot-red"}"></span>${esc(p.status||"Active")}</div></div></article>`).join("")||`<div class="empty">No player profiles available.</div>`;
+}
+function openPlayerDetails(id){
+  const p=state.players.find(x=>x.id===id);if(!p)return;const keeper=isGoalkeeper(p.position),stats=p.stats||{};
+  const labels=keeper?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]:["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
+  $("playerDetailContent").innerHTML=`<div class="analysis-detail"><div class="profile-card"><img class="profile-photo" src="${esc(imageURL(p.photo))}" alt=""><div class="profile-name">${esc(p.name)}</div><div class="profile-category">${esc(p.position)} · ${esc(p.age||"")} years</div><div class="profile-status">${trendHTML(p)} ${p.trend==="up"?"IMPROVING":p.trend==="down"?"DECLINING":"STABLE"}</div><div class="rate-box"><span class="rate-number">${calculateRate(p)}</span><span class="rate-label">/ 100<br>POSITION RATE</span></div><div class="profile-data"><div class="data-row"><span>Status</span><span>${esc(p.status||"Active")}</span></div><div class="data-row"><span>Position</span><span>${esc(p.position)}</span></div></div><button class="btn outline small" style="margin-top:15px" onclick="closePlayerDetails()">CLOSE</button></div><div class="radar-card"><h3>${keeper?"GOALKEEPER ATTRIBUTES":"PLAYER PERFORMANCE"}</h3><div class="radar-wrap"><canvas id="playerRadar"></canvas></div><div class="section-mini-title">PLAYER TRAITS</div><div class="trait-list">${(p.traits||[]).map(t=>`<span class="trait-chip">${esc(t)}</span>`).join("")||`<span class="muted">No traits added.</span>`}</div><div class="section-mini-title">AREAS TO IMPROVE</div><div class="weakness-list">${(p.weaknesses||[]).map(t=>`<span class="weakness-chip">${esc(t)}</span>`).join("")||`<span class="muted">No notes.</span>`}</div>${p.notes?`<div class="notes">${esc(p.notes)}</div>`:""}</div></div>`;
+  $("playerDetailOverlay").classList.remove("hidden");drawRadar(labels,stats);
+}
+function closePlayerDetails(){$("playerDetailOverlay").classList.add("hidden")}
+function drawRadar(labels,stats){
+  const canvas=$("playerRadar");if(!canvas)return;const ctx=canvas.getContext("2d"),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.scale(dpr,dpr);
+  const w=rect.width,h=rect.height,cx=w/2,cy=h/2,r=Math.min(w,h)*.31,n=labels.length;
+  ctx.strokeStyle="#344354";ctx.fillStyle="#8795a6";ctx.font="10px Arial";ctx.textAlign="center";
+  for(let ring=1;ring<=4;ring++){ctx.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,x=cx+Math.cos(a)*r*ring/4,y=cy+Math.sin(a)*r*ring/4;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.stroke()}
+  for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.stroke();ctx.fillText(labels[i],cx+Math.cos(a)*(r+24),cy+Math.sin(a)*(r+24))}
+  ctx.beginPath();labels.forEach((label,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,v=clampStat(stats[label])/100,x=cx+Math.cos(a)*r*v,y=cy+Math.sin(a)*r*v;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle="rgba(22,119,255,.22)";ctx.strokeStyle="#4ba3ff";ctx.lineWidth=2;ctx.fill();ctx.stroke();
+  labels.forEach((label,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,v=clampStat(stats[label])/100;ctx.beginPath();ctx.arc(cx+Math.cos(a)*r*v,cy+Math.sin(a)*r*v,3,0,Math.PI*2);ctx.fillStyle="#4ba3ff";ctx.fill()});
 }
 
-function saveData(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast("تعذر الحفظ. قد تكون مساحة التخزين ممتلئة.")}}
-
-function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.style.display="none",2500)}
-
-function showPage(id){
-
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
-
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-
- if(id==="motor")renderMotor();
-
- if(id==="pocket")renderPocket();
-
- if(id==="missions")renderMissions();
-
- window.scrollTo({top:0,behavior:"smooth"});
-
+/* MATCH MANAGEMENT */
+function renderUpcomingMatches(){
+  const el=$("upcomingMatches");if(!el)return;
+  const matches=state.matches.filter(m=>m.date&&new Date(m.date+"T23:59:59")>=new Date()).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+  el.innerHTML=matches.length?`<div class="section-mini-title">UPCOMING MATCHES</div>${matches.map(m=>matchCardHTML(m,false)).join("")}`:"";
 }
-
-function renderHome(){
-
- $("homeBalance").textContent=money(data.balance);
-
- $("homeMissions").textContent=data.missions.filter(m=>!m.done).length;
-
- $("avatar").textContent=(data.profile.name||"N").trim().charAt(0).toUpperCase();
-
- $("greeting").textContent=data.profile.name?"أهلاً، "+data.profile.name:"أهلاً بك";
-
- $("todayLabel").textContent=new Date().toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});
-
- $("homeKm").textContent=fmt(data.bike.currentKm,1)+" km";
-
- const reminder=data.bike.services.find(s=>!s.done&&num(s.target)>=num(data.bike.currentKm));
-
- const overdue=data.bike.services.find(s=>!s.done&&num(data.bike.currentKm)>=num(s.target));
-
- if(overdue)$("homeMotorReminder").innerHTML=`<span class="dangertext">⚠ حان موعد ${escapeHTML(overdue.name)} عند ${fmt(overdue.target,1)} km.</span>`;
-
- else if(reminder)$("homeMotorReminder").innerHTML=`${escapeHTML(reminder.name)} — بقي ${fmt(Math.max(0,reminder.target-data.bike.currentKm),1)} km`;
-
- else $("homeMotorReminder").textContent=data.bike.services.some(s=>!s.done)?"لا يوجد تذكير صيانة قريب مسجل.":"أضف هدف صيانة لتظهر تذكيراتك هنا.";
-
+function matchCardHTML(m,admin){
+  const roster=(m.players||[]).map(id=>state.players.find(p=>p.id===id)).filter(Boolean);
+  const captain=state.players.find(p=>p.id===m.captain);
+  return `<article class="match-card"><div class="match-card-top"><div><div class="eyebrow">${esc(m.type||"Friendly")} MATCH</div><div class="match-opponent">AZMOUR vs ${esc(m.opponent||"Opponent")}</div><div class="muted" style="font-size:10px;margin-top:5px">${esc(m.date||"")} · ${esc(m.kickoff||"")}</div></div>${admin?`<div class="admin-product-actions"><button class="btn outline small" onclick="matchForm('${esc(m.id)}')">EDIT</button><button class="btn danger small" onclick="deleteMatch('${esc(m.id)}')">DELETE</button></div>`:`<span class="badge badge-blue">${esc(m.type||"Friendly")}</span>`}</div><div class="match-meta"><div><small>GATHERING</small><strong>${esc(m.gathering||"—")}</strong></div><div><small>DEPARTURE</small><strong>${esc(m.departure||"—")}</strong></div><div><small>TRANSPORT</small><strong>${money(m.transport||0)}</strong></div><div><small>PARTICIPATION</small><strong>${money(m.fee||0)}</strong></div><div><small>CAPTAIN</small><strong>${esc(captain?.name||"—")}</strong></div><div><small>PLAYERS CALLED</small><strong>${roster.length}</strong></div></div>${m.photo?`<img class="match-photo" src="${esc(imageURL(m.photo))}" alt="Match image">`:""}<div class="section-mini-title">CALLED-UP PLAYERS</div><div class="match-roster">${roster.map(p=>`<button class="roster-player" onclick="openPlayerDetails('${esc(p.id)}')">${esc(p.name)}</button>`).join("")||`<span class="muted">No players selected.</span>`}</div>${m.notes?`<div class="notes">${esc(m.notes)}</div>`:""}</article>`;
 }
-
-function addMoney(){
-
- const amount=num($("moneyAmount").value),type=$("moneyType").value,desc=$("moneyDesc").value.trim();
-
- if(amount<=0)return toast("أدخل مبلغًا صحيحًا.");
-
- if(type==="expense"&&amount>data.balance)return toast("رصيدك لا يكفي لهذه الحركة.");
-
- data.balance+=type==="income"?amount:-amount;
-
- data.transactions.unshift({id:uid(),type,amount,desc,date:new Date().toISOString()});
-
- $("moneyAmount").value="";$("moneyDesc").value="";
-
- saveData();renderAll();toast("تم حفظ الحركة.");
-
+function renderMatchesAdmin(){return `<div class="heading"><h3>MATCH SCHEDULE</h3><button class="btn small" onclick="matchForm()">+ ADD MATCH</button></div>${state.matches.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(m=>matchCardHTML(m,true)).join("")||`<div class="empty">No matches added.</div>`}`}
+function matchForm(id){
+  const m=state.matches.find(x=>x.id===id)||{opponent:"",date:"",type:"ودية",kickoff:"",gathering:"",departure:"",transport:0,fee:0,captain:"",players:[],notes:"",photo:""};
+  const players=state.players.map(p=>`<label class="check" style="padding:8px;border:1px solid #273544;border-radius:9px"><input type="checkbox" class="match-player-check" value="${esc(p.id)}" ${(m.players||[]).includes(p.id)?"checked":""}>${esc(p.name)} · ${esc(p.position)}</label>`).join("");
+  openAdminModal(`<div class="modal" style="width:min(700px,100%)"><h2>${id?"Edit":"Create"} match</h2><div class="field"><label>OPPONENT</label><input id="mfOpponent" value="${esc(m.opponent)}" placeholder="Opponent team"></div><div class="row"><div class="field"><label>DATE</label><input id="mfDate" type="date" value="${esc(m.date)}"></div><div class="field"><label>MATCH TYPE</label><select id="mfType"><option ${m.type==="ودية"?"selected":""}>ودية</option><option ${m.type==="رسمية"?"selected":""}>رسمية</option></select></div></div><div class="field"><label>KICKOFF TIME</label><input id="mfKickoff" type="time" value="${esc(m.kickoff)}"></div><div class="row"><div class="field"><label>GATHERING TIME</label><input id="mfGathering" type="time" value="${esc(m.gathering)}"></div><div class="field"><label>DEPARTURE TIME</label><input id="mfDeparture" type="time" value="${esc(m.departure)}"></div></div><div class="row"><div class="field"><label>TRANSPORT COST (DT)</label><input id="mfTransport" type="number" min="0" step=".5" value="${Number(m.transport)||0}"></div><div class="field"><label>PARTICIPATION FEE (DT)</label><input id="mfFee" type="number" min="0" step=".5" value="${Number(m.fee)||0}"></div></div><div class="field"><label>CAPTAIN</label><select id="mfCaptain"><option value="">Choose captain</option>${state.players.map(p=>`<option value="${esc(p.id)}" ${m.captain===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select></div><div class="section-mini-title">CALLED-UP PLAYERS — PLAYER ANALYSIS</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${players||"Add players in Player Analysis first."}</div><div class="field"><label>MATCH IMAGE URL (OPTIONAL)</label><input id="mfPhoto" value="${esc(m.photo)}" placeholder="https://..."></div><div class="field"><label>DETAILS / NOTES</label><textarea id="mfNotes">${esc(m.notes)}</textarea></div><div class="row"><button class="btn outline" onclick="renderAdmin()">CANCEL</button><button class="btn" onclick="saveMatch('${esc(id||"")}')">SAVE MATCH</button></div></div>`);
 }
-
-function renderPocket(){
-
- $("pocketBalance").textContent=money(data.balance);
-
- const income=data.transactions.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
-
- const expense=data.transactions.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
-
- $("incomeTotal").textContent=money(income);$("expenseTotal").textContent=money(expense);
-
- const pct=data.goal>0?Math.min(100,Math.max(0,data.balance/data.goal*100)):0;
-
- $("goalPercent").textContent=Math.round(pct)+"%";$("goalProgress").style.width=pct+"%";
-
- $("goalInfo").textContent=data.goal>0?`وصلت إلى ${money(data.balance)} من ${money(data.goal)}.`:"حدّد هدفًا ماليًا لتتبّع تقدمك.";
-
- $("moneyGoal").value=data.goal||"";
-
- $("moneyList").innerHTML=data.transactions.length?data.transactions.map(t=>`<div class="item row"><div><strong>${escapeHTML(t.desc|| (t.type==="income"?"دخل":"مصروف"))}</strong><div class="small">${new Date(t.date).toLocaleDateString("ar-TN")}</div></div><div style="text-align:left"><strong class="${t.type==="income"?"greentext":"dangertext"}">${t.type==="income"?"+":"−"}${money(t.amount)}</strong><br><button class="btn secondary smallbtn" onclick="deleteTransaction('${t.id}')">حذف</button></div></div>`).join(""):'<div class="empty">لا توجد حركات مالية بعد.</div>';
-
+function saveMatch(id){
+  const players=[...document.querySelectorAll(".match-player-check:checked")].map(x=>x.value);
+  const m={id:id||uid(),opponent:$("mfOpponent").value.trim(),date:$("mfDate").value,type:$("mfType").value,kickoff:$("mfKickoff").value,gathering:$("mfGathering").value,departure:$("mfDeparture").value,transport:Math.max(0,Number($("mfTransport").value)||0),fee:Math.max(0,Number($("mfFee").value)||0),captain:$("mfCaptain").value,players,photo:$("mfPhoto").value.trim(),notes:$("mfNotes").value.trim()};
+  if(!m.opponent||!m.date){notify("Opponent and date are required.");return}
+  const i=state.matches.findIndex(x=>x.id===id);if(i>=0)state.matches[i]=m;else state.matches.push(m);
+  closeAdminModal();saveState().then(()=>{renderAdmin();notify("Match saved.")});
 }
+function deleteMatch(id){if(!confirm("Delete this match?"))return;state.matches=state.matches.filter(m=>m.id!==id);saveState().then(renderAdmin)}
 
-function saveGoal(){data.goal=Math.max(0,num($("moneyGoal").value));saveData();renderPocket();toast("تم حفظ الهدف.");}
+/* CUSTOMIZE / SETTINGS */
+function renderCustomizeAdmin(){return `<h3>Customize home page</h3><div class="field"><label>HERO TAG</label><input id="cHeroTag" value="${esc(state.settings.heroTag)}"></div><div class="field"><label>HERO TITLE</label><input id="cHeroTitle" value="${esc(state.settings.heroTitle)}"></div><div class="field"><label>DESCRIPTION</label><textarea id="cHeroDescription">${esc(state.settings.heroDescription)}</textarea></div><div class="field"><label>SHOP TITLE</label><input id="cShopTitle" value="${esc(state.settings.shopTitle)}"></div><div class="field"><label>SHOP DESCRIPTION</label><textarea id="cShopDescription">${esc(state.settings.shopDescription)}</textarea></div><div class="field"><label>FOOTER</label><input id="cFooter" value="${esc(state.settings.footerText)}"></div><div class="field"><label>ACADEMY LOGO URL</label><input id="cLogo" value="${esc(state.settings.academyLogo)}"></div><button class="btn" onclick="saveCustomize()">SAVE CUSTOMIZATION</button>`}
+async function saveCustomize(){Object.assign(state.settings,{heroTag:$("cHeroTag").value,heroTitle:$("cHeroTitle").value,heroDescription:$("cHeroDescription").value,shopTitle:$("cShopTitle").value,shopDescription:$("cShopDescription").value,footerText:$("cFooter").value,academyLogo:$("cLogo").value});await saveState();renderAdmin();notify("Customization saved.")}
+function renderSettingsAdmin(){return `<h3>Settings</h3><div class="field"><label>CURRENCY</label><select id="settingsCurrency"><option ${state.settings.currency==="TND"?"selected":""}>TND</option><option ${state.settings.currency==="DT"?"selected":""}>DT</option><option ${state.settings.currency==="EUR"?"selected":""}>EUR</option></select></div><button class="btn" onclick="saveSettings()">SAVE SETTINGS</button><div class="notice" style="margin-top:20px">Admin access is protected by the configured staff password.</div>`}
+async function saveSettings(){state.settings.currency=$("settingsCurrency").value;await saveState();renderAdmin();notify("Settings saved.")}
 
-function deleteTransaction(id){
-
- const t=data.transactions.find(x=>x.id===id);if(!t)return;
-
- if(!confirm("حذف هذه الحركة وإرجاع تأثيرها إلى الرصيد؟"))return;
-
- data.balance-=t.type==="income"?t.amount:-t.amount;
-
- data.transactions=data.transactions.filter(x=>x.id!==id);saveData();renderAll();toast("تم حذف الحركة.");
-
+/* MODALS */
+function openAdminModal(html){
+  let old=$("adminModalOverlay");if(old)old.remove();
+  const wrap=document.createElement("div");wrap.id="adminModalOverlay";wrap.className="overlay";wrap.innerHTML=html;wrap.addEventListener("click",e=>{if(e.target===wrap)closeAdminModal()});document.body.appendChild(wrap);
 }
-
-function cancelMissionEdit(){
-
- $("missionEditId").value="";$("missionName").value="";$("missionDesc").value="";
-
- $("missionDate").value="";$("missionTime").value="18:00";$("missionCost").value="";$("missionFormTitle").textContent="إضافة مهمة";
-
-}
-
-function saveMission(){
-
- const name=$("missionName").value.trim(),date=$("missionDate").value,time=$("missionTime").value||"18:00";
-
- if(!name)return toast("اكتب اسم المهمة.");
-
- if(!date)return toast("حدد تاريخ المهمة.");
-
- const id=$("missionEditId").value,cost=Math.max(0,num($("missionCost").value));
-
- if(id){
-
-  const m=data.missions.find(x=>x.id===id);if(m){m.name=name;m.desc=$("missionDesc").value.trim();m.date=date;m.time=time;m.cost=cost}
-
- }else data.missions.push({id:uid(),name,desc:$("missionDesc").value.trim(),date,time,cost,done:false,created:new Date().toISOString()});
-
- cancelMissionEdit();saveData();renderAll();toast("تم حفظ المهمة.");
-
-}
-
-function editMission(id){
-
- const m=data.missions.find(x=>x.id===id);if(!m)return;
-
- $("missionEditId").value=m.id;$("missionName").value=m.name;$("missionDesc").value=m.desc||"";
-
- $("missionDate").value=m.date;$("missionTime").value=m.time;$("missionCost").value=m.cost||"";
-
- $("missionFormTitle").textContent="تعديل المهمة";window.scrollTo({top:0,behavior:"smooth"});
-
-}
-
-function toggleMission(id){
-
- const m=data.missions.find(x=>x.id===id);if(!m)return;
-
- if(!m.done&&m.cost>0){
-
-  if(m.cost>data.balance)return toast("الرصيد غير كافٍ لخصم تكلفة المهمة.");
-
-  if(!confirm(`إكمال المهمة سيخصم ${money(m.cost)} من رصيدك. متابعة؟`))return;
-
-  data.balance-=m.cost;data.transactions.unshift({id:uid(),type:"expense",amount:m.cost,desc:"تكلفة المهمة: "+m.name,date:new Date().toISOString()});
-
- }
-
- m.done=!m.done;m.completedAt=m.done?new Date().toISOString():null;
-
- saveData();renderAll();toast(m.done?"تم إكمال المهمة.":"أُعيد فتح المهمة.");
-
-}
-
-function deleteMission(id){
-
- if(!confirm("هل تريد حذف المهمة؟"))return;
-
- data.missions=data.missions.filter(m=>m.id!==id);saveData();renderAll();toast("تم حذف المهمة.");
-
-}
-
-function missionCountdown(m){
-
- const target=new Date(`${m.date}T${m.time||"00:00"}:00`).getTime(),diff=target-Date.now();
-
- if(m.done)return "مكتملة";
-
- if(diff<0)return "انتهى الموعد";
-
- const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000);
-
- return days?`بقي ${days} يوم و${hours} ساعة`:`بقي ${hours} ساعة و${mins} دقيقة`;
-
-}
-
-function renderMissions(){
-
- const list=[...data.missions].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-
- $("missionCount").textContent=list.filter(m=>!m.done).length;
-
- $("missionList").innerHTML=list.length?list.map(m=>{
-
-  const late=!m.done&&new Date(`${m.date}T${m.time||"00:00"}`)<new Date();
-
-  return `<div class="card" style="${m.done?'opacity:.65':''}">
-
-  <div class="row"><h3 style="${m.done?'text-decoration:line-through':''}">${escapeHTML(m.name)}</h3><span class="tag">${m.done?"مكتملة":escapeHTML(m.date)}</span></div>
-
-  ${m.desc?`<p>${escapeHTML(m.desc)}</p>`:""}
-
-  <div class="row"><span class="small">${escapeHTML(m.time||"")}</span><span class="${late?'dangertext':'muted'} small">${missionCountdown(m)}</span></div>
-
-  ${m.cost>0?`<div class="small" style="margin-top:8px">تكلفة الإكمال: ${money(m.cost)}</div>`:""}
-
-  <div class="actions" style="margin-top:13px"><button class="btn smallbtn" onclick="toggleMission('${m.id}')">${m.done?"إعادة فتح":"إكمال"}</button><button class="btn secondary smallbtn" onclick="editMission('${m.id}')">تعديل</button><button class="btn danger smallbtn" onclick="deleteMission('${m.id}')">حذف</button></div>
-
-  </div>`;
-
- }).join(""):'<div class="card empty">لا توجد مهام بعد. أضف أول مهمة من الأعلى.</div>';
-
-}
-
-function saveOdometer(){
-
- const km=$("motorOdoInput").value.trim(),photo=$("motorPhoto").files[0],note=$("motorOdoNote").value.trim();
-
- if(km==="")return toast("أدخل قراءة العداد الظاهرة في الصورة.");
-
- const value=Number(km);
-
- if(!Number.isFinite(value)||value<0)return toast("قراءة العداد غير صحيحة.");
-
- if(value<num(data.bike.currentKm))return toast("القراءة أقل من آخر قراءة. تحقق من الرقم قبل الحفظ.");
-
- if(!data.bike.readings.length&&value<num(data.bike.startKm))return toast("القراءة أقل من قراءة بداية المتابعة.");
-
- const finalize=photo=>{
-
-  const reading={id:uid(),km:value,date:today(),timestamp:new Date().toISOString(),note,photo:photo||""};
-
-  data.bike.readings.unshift(reading);data.bike.currentKm=value;data.bike.lastDate=today();data.bike.lastPhoto=photo||"";
-
-  saveData();renderAll();$("motorOdoInput").value="";$("motorOdoNote").value="";$("motorPhoto").value="";$("motorPhotoPreview").style.display="none";toast("تم حفظ قراءة العداد.");
-
- };
-
- if(photo){
-
-  if(photo.size>3*1024*1024)return toast("الصورة كبيرة جدًا. اختر صورة أقل من 3MB.");
-
-  const reader=new FileReader();reader.onload=()=>finalize(reader.result);reader.onerror=()=>toast("تعذرت قراءة الصورة.");reader.readAsDataURL(photo);
-
- }else finalize("");
-
-}
-
-$("motorPhoto").addEventListener("change",()=>{
-
- const file=$("motorPhoto").files[0];if(!file)return;
-
- if(file.size>3*1024*1024){$("motorPhoto").value="";return toast("اختر صورة أقل من 3MB.");}
-
- const reader=new FileReader();reader.onload=()=>{$("motorPhotoPreview").src=reader.result;$("motorPhotoPreview").style.display="block"};reader.readAsDataURL(file);
-
-});
-
-function addServiceReminder(){
-
- const name=$("serviceName").value.trim(),target=$("serviceTarget").value,note=$("serviceNote").value.trim();
-
- if(!name)return toast("اكتب اسم التذكير.");
-
- if(target==="")return toast("أدخل قراءة العداد المستهدفة.");
-
- const km=Number(target);if(!Number.isFinite(km)||km<0)return toast("المسافة غير صحيحة.");
-
- data.bike.services.push({id:uid(),name,target:km,note,done:false,created:today()});
-
- $("serviceName").value="";$("serviceTarget").value="";$("serviceNote").value="";
-
- saveData();renderAll();toast("تمت إضافة التذكير.");
-
-}
-
-function toggleService(id){
-
- const s=data.bike.services.find(x=>x.id===id);if(!s)return;s.done=!s.done;saveData();renderAll();
-
-}
-
-function deleteService(id){
-
- if(!confirm("حذف تذكير الصيانة؟"))return;
-
- data.bike.services=data.bike.services.filter(s=>s.id!==id);saveData();renderAll();
-
-}
-
-function addFuelLog(){
-
- const odo=$("fuelOdo").value,liters=$("fuelLiters").value,cost=$("fuelCost").value,full=$("fuelFull").value;
-
- if(odo===""||liters==="")return toast("أدخل قراءة العداد وكمية البنزين.");
-
- const km=Number(odo),l=Number(liters),c=Math.max(0,num(cost));
-
- if(km<0||l<=0)return toast("تحقق من قراءة العداد وكمية البنزين.");
-
- const prev=[...data.bike.fuel].filter(x=>x.full==="yes"&&x.odo<km).sort((a,b)=>b.odo-a.odo)[0];
-
- let distance=null,average=null;
-
- if(full==="yes"&&prev){distance=km-prev.odo;if(distance>0)average=l/distance*100}
-
- data.bike.fuel.unshift({id:uid(),odo:km,liters:l,cost:c,full,date:today(),distance,average});
-
- $("fuelOdo").value="";$("fuelLiters").value="";$("fuelCost").value="";
-
- saveData();renderAll();toast("تم تسجيل تعبئة البنزين.");
-
-}
-
-function deleteFuel(id){
-
- if(!confirm("حذف سجل التعبئة؟"))return;
-
- data.bike.fuel=data.bike.fuel.filter(f=>f.id!==id);saveData();renderAll();
-
-}
-
-function saveBikeSettings(){
-
- const name=$("bikeName").value.trim()||"PISTA HR",start=$("bikeStartKm").value;
-
- const km=start===""?data.bike.startKm:Number(start);
-
- if(!Number.isFinite(km)||km<0)return toast("قراءة بداية المتابعة غير صحيحة.");
-
- if(km>data.bike.currentKm)return toast("قراءة البداية لا يمكن أن تتجاوز القراءة الحالية.");
-
- data.bike.name=name;data.bike.startKm=km;data.bike.dailyReminder=$("dailyPhotoReminder").value;
-
- saveData();renderAll();toast("تم حفظ إعدادات الدراجة.");
-
-}
-
-function renderMotor(){
-
- const b=data.bike;
-
- $("motorCurrentKm").innerHTML=`${fmt(b.currentKm,1)} <span class="unit">km</span>`;
-
- $("motorTotalKm").textContent=fmt(Math.max(0,b.currentKm-b.startKm),1)+" km";
-
- $("motorLastDate").textContent=b.lastDate?new Date(b.lastDate+"T12:00:00").toLocaleDateString("ar-TN"):"لم تسجّل بعد";
-
- $("bikeName").value=b.name;$("bikeStartKm").value=b.startKm;$("dailyPhotoReminder").value=b.dailyReminder||"yes";
-
- const averages=b.fuel.filter(f=>f.average>0);
-
- $("motorFuelAverage").textContent=averages.length?fmt(averages.reduce((s,f)=>s+f.average,0)/averages.length,2):"—";
-
- const services=[...b.services].sort((a,c)=>a.target-c.target);
-
- $("serviceList").innerHTML=services.length?services.map(s=>{
-
-  const left=s.target-b.currentKm,percent=s.target>b.startKm?Math.max(0,Math.min(100,(b.currentKm-b.startKm)/(s.target-b.startKm)*100)):(b.currentKm>=s.target?100:0);
-
-  const reached=!s.done&&left<=0;
-
-  return `<div class="item"><div class="row"><strong>${escapeHTML(s.name)}</strong><span class="tag">${s.done?"تم":reached?"حان الموعد":`بقي ${fmt(left,1)} km`}</span></div>
-
-  ${s.note?`<div class="small" style="margin-top:6px">${escapeHTML(s.note)}</div>`:""}
-
-  <div class="motor-progress"><span style="width:${percent}%"></span></div>
-
-  <div class="row"><span class="small">${fmt(b.currentKm,1)} / ${fmt(s.target,1)} km</span><div class="actions"><button class="btn secondary smallbtn" onclick="toggleService('${s.id}')">${s.done?"إعادة فتح":"تم الإنجاز"}</button><button class="btn danger smallbtn" onclick="deleteService('${s.id}')">حذف</button></div></div>
-
-  ${reached?'<div class="small dangertext" style="margin-top:8px">وصلت إلى المسافة المستهدفة. راجع دليل الدراجة أو مختص الصيانة قبل تنفيذ الخدمة.</div>':""}
-
-  </div>`;
-
- }).join(""):'<div class="empty">لا توجد تذكيرات صيانة. أضف تذكيرًا بالأعلى.</div>';
-
- const readings=b.readings;
-
- $("odometerHistory").innerHTML=readings.length?readings.map(r=>`<div class="item row"><div><strong>${fmt(r.km,1)} km</strong><div class="small">${escapeHTML(r.date)} ${r.note?"· "+escapeHTML(r.note):""}</div>${r.photo?`<button class="btn secondary smallbtn" style="margin-top:7px" onclick="viewOdoPhoto('${r.id}')">عرض الصورة</button>`:""}</div><button class="btn danger smallbtn" onclick="deleteReading('${r.id}')">حذف</button></div>`).join(""):'<div class="empty">لم تسجل قراءات بعد. صوّر العداد وسجل أول قراءة.</div>';
-
- const fuel=b.fuel;
-
- $("fuelTotalLiters").textContent=fmt(fuel.reduce((s,f)=>s+f.liters,0),2)+" L";
-
- $("fuelTotalCost").textContent=money(fuel.reduce((s,f)=>s+f.cost,0));
-
- $("fuelList").innerHTML=fuel.length?fuel.map(f=>`<div class="item"><div class="row"><strong>${fmt(f.liters,2)} L</strong><span class="small">${escapeHTML(f.date)}</span></div>
-
- <div class="small">العداد: ${fmt(f.odo,1)} km · ${f.full==="yes"?"خزان ممتلئ":"تعبئة جزئية"} · التكلفة: ${money(f.cost)}</div>
-
- ${f.average?`<div class="small greentext" style="margin-top:5px">الاستهلاك التقديري: ${fmt(f.average,2)} L/100 km على ${fmt(f.distance,1)} km</div>`:""}
-
- <button class="btn danger smallbtn" style="margin-top:8px" onclick="deleteFuel('${f.id}')">حذف السجل</button></div>`).join(""):'<div class="empty">لا توجد تعبئات مسجلة.</div>';
-
-}
-
-function deleteReading(id){
-
- if(!confirm("حذف قراءة العداد؟"))return;
-
- data.bike.readings=data.bike.readings.filter(r=>r.id!==id);
-
- if(data.bike.readings.length){
-
-  const latest=[...data.bike.readings].sort((a,b)=>b.km-a.km)[0];
-
-  data.bike.currentKm=latest.km;data.bike.lastDate=latest.date;data.bike.lastPhoto=latest.photo||"";
-
- }else{data.bike.currentKm=data.bike.startKm;data.bike.lastDate="";data.bike.lastPhoto=""}
-
- saveData();renderAll();toast("تم حذف القراءة.");
-
-}
-
-function viewOdoPhoto(id){
-
- const r=data.bike.readings.find(x=>x.id===id);if(!r||!r.photo)return;
-
- const w=window.open();if(w){w.document.write(`<title>PISTA HR — ODO</title><img src="${r.photo}" style="max-width:100%;height:auto">`);w.document.close()}else toast("تعذر فتح الصورة في نافذة جديدة.");
-
-}
-
-function saveProfile(){
-
- data.profile={name:$("profileName").value.trim(),goal:$("profileGoal").value.trim(),interests:$("profileInterests").value.trim()};
-
- saveData();renderAll();toast("تم حفظ ملفك الشخصي.");
-
-}
-
-function renderProfile(){
-
- $("profileName").value=data.profile.name;$("profileGoal").value=data.profile.goal;$("profileInterests").value=data.profile.interests;
-
- const parts=[];
-
- if(data.profile.name)parts.push(`<div class="item"><span class="small">الاسم</span><br><strong>${escapeHTML(data.profile.name)}</strong></div>`);
-
- if(data.profile.goal)parts.push(`<div class="item"><span class="small">الهدف</span><br>${escapeHTML(data.profile.goal)}</div>`);
-
- if(data.profile.interests)parts.push(`<div class="item"><span class="small">الاهتمامات</span><br>${escapeHTML(data.profile.interests)}</div>`);
-
- $("profileSummary").innerHTML=parts.join("")||"أضف معلوماتك لتظهر هنا.";
-
-}
-
-function generatePrompt(){
-
- const goal=$("aiGoal").value.trim();if(!goal)return toast("اكتب فكرتك أولًا.");
-
- const type=$("aiType").value,lang=$("aiLang").value,limits=$("aiLimits").value.trim();
-
- $("aiOutput").value=`أريد منك مساعدتي في المهمة التالية: ${goal}\n\nنوع النتيجة المطلوبة: ${type}.\nلغة الإجابة: ${lang}.\n\nالتعليمات:\n- افهم المطلوب قبل البدء.\n- أعطني نتيجة كاملة وعملية وقابلة للتنفيذ، لا مجرد اقتراحات عامة.\n- لا تخترع معلومات أو ميزات لم أطلبها.\n- اشرح أي افتراض ضروري بوضوح.\n- راجع النتيجة وتأكد من اتساقها واكتمالها قبل إرسالها.\n${limits?"\nقيود إضافية يجب الالتزام بها:\n"+limits:""}\n\nابدأ مباشرة بتقديم النتيجة المطلوبة.`;
-
- toast("تم إنشاء prompt.");
-
-}
-
-async function copyPrompt(){
-
- const value=$("aiOutput").value;if(!value)return toast("أنشئ prompt أولًا.");
-
- try{await navigator.clipboard.writeText(value);toast("تم النسخ.")}catch(e){$("aiOutput").focus();$("aiOutput").select();try{document.execCommand("copy");toast("تم النسخ.")}catch(_){toast("حدّد النص وانسخه يدويًا.")}}
-
-}
-
-function exportBackup(){
-
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-
- const url=URL.createObjectURL(blob),a=document.createElement("a");
-
- a.href=url;a.download="NEXUS-backup-"+today()+".json";a.click();URL.revokeObjectURL(url);toast("تم تجهيز النسخة الاحتياطية.");
-
-}
-
-function importBackup(){
-
- const file=$("backupFile").files[0];if(!file)return toast("اختر ملف النسخة الاحتياطية.");
-
- const reader=new FileReader();
-
- reader.onload=()=>{
-
+function closeAdminModal(){const m=$("adminModalOverlay");if(m)m.remove()}
+
+/* FIREBASE */
+async function initialize(){
+  loadLocal();state=normalizeState(state);renderSettings();renderStore();renderPlayers();renderUpcomingMatches();
+  if(!configured){updateNotice();return}
   try{
-
-   const d=JSON.parse(reader.result);
-
-   if(!d||typeof d!=="object"||!d.bike||!Array.isArray(d.missions)||!Array.isArray(d.transactions))throw new Error("invalid");
-
-   if(!confirm("سيتم استبدال البيانات الحالية بالنسخة المختارة. هل تريد المتابعة؟"))return;
-
-   data={...defaultData(),...d,profile:{...defaultData().profile,...d.profile},bike:{...defaultData().bike,...d.bike,readings:d.bike.readings||[],services:d.bike.services||[],fuel:d.bike.fuel||[]}};
-
-   saveData();renderAll();toast("تم استرجاع النسخة الاحتياطية.");
-
-  }catch(e){toast("الملف غير صالح أو ليس نسخة NEXUS احتياطية.")}
-
- };
-
- reader.readAsText(file);
-
+    const appModule=await import(SDK+"firebase-app.js"),dbModule=await import(SDK+"firebase-database.js");
+    const app=appModule.initializeApp(firebaseConfig);db=dbModule.getDatabase(app);storage=dbModule;
+    const ref=dbModule.ref(db,"azmourAcademy");
+    dbModule.onValue(ref,snapshot=>{const data=snapshot.val();if(data){state=normalizeState(data);saveLocal();renderStore();renderPlayers();renderUpcomingMatches();if(loggedIn)renderAdmin()}cloudReady=true;updateNotice()});
+  }catch(e){console.error("Firebase initialization failed:",e);cloudReady=false;updateNotice()}
 }
+initialize();
 
-function resetAll(){
-
- if(!confirm("هل أنت متأكد؟ سيتم حذف جميع بيانات NEXUS المحلية نهائيًا."))return;
-
- if(!confirm("تأكيد أخير: هل صدّرت نسخة احتياطية قبل الحذف؟"))return;
-
- data=defaultData();saveData();cancelMissionEdit();renderAll();showPage("home");toast("تمت إعادة التعيين.");
-
-}
-
-function renderAll(){renderHome();renderPocket();renderMissions();renderMotor();renderProfile()}
-
-function checkDailyReminder(){
-
- const b=data.bike;
-
- if(b.dailyReminder==="yes"&&b.lastDate!==today()){
-
-  $("homeMotorReminder").innerHTML=`<span class="yellowtext">📸 تذكير اليوم: صوّر عداد PISTA HR وسجّل قراءة ODO.</span>`;
-
- }
-
-}
-
-function init(){
-
- $("missionDate").value=today();
-
- if(!data.bike.currentKm)data.bike.currentKm=81;
-
- if(!data.bike.startKm)data.bike.startKm=81;
-
- renderAll();checkDailyReminder();
-
-}
-
-init();
-
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePassword();closeOrder();closeProductDetails();closePlayerDetails();closeAdminModal()}});
+window.addEventListener("resize",()=>{if(!$("playerDetailOverlay").classList.contains("hidden")){const p=state.players.find(x=>x.id);}});
 </script>
-
 </body>
-
 </html>
