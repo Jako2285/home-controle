@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,29 +8,13 @@
 
 <style>
 :root{
-  --bg:#05080d;
-  --panel:#0c1118;
-  --panel2:#101722;
-  --line:#202a36;
-  --muted:#8d98a8;
-  --white:#f7f9fc;
-  --blue:#1677ff;
-  --blue2:#4ba3ff;
-  --green:#24c779;
-  --orange:#ff9d3d;
-  --red:#e84b57;
-  --yellow:#f3c84b;
+  --bg:#05080d;--panel:#0c1118;--panel2:#101722;--line:#202a36;
+  --muted:#8d98a8;--white:#f7f9fc;--blue:#1677ff;--blue2:#4ba3ff;
+  --green:#24c779;--orange:#ff9d3d;--red:#e84b57;--yellow:#f3c84b;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
-body{
-  margin:0;
-  background:
-    radial-gradient(circle at 50% -10%,rgba(22,119,255,.09),transparent 35%),
-    var(--bg);
-  color:var(--white);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,Helvetica,sans-serif;
-}
+body{margin:0;background:radial-gradient(circle at 50% -10%,rgba(22,119,255,.09),transparent 35%),var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,Helvetica,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;transition:.18s ease}
 button:active{transform:scale(.98)}
@@ -39,35 +22,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .hidden{display:none!important}
 img{max-width:100%}
 
-header{
-  height:70px;
-  padding:0 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  background:rgba(5,8,13,.92);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  z-index:50;
-}
+header{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,8,13,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:50}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-logo{width:42px;height:42px;object-fit:contain;display:none}
 .brand-logo.show{display:block}
 .logo-text{font-size:15px;font-weight:950;letter-spacing:1.5px;line-height:1.05}
 .logo-text span{display:block;color:var(--blue2);font-size:9px;letter-spacing:2.5px;margin-top:4px}
 .actions{display:flex;gap:7px}
-.btn{
-  border:1px solid var(--blue);
-  background:var(--blue);
-  color:#fff;
-  padding:12px 17px;
-  font-weight:850;
-  border-radius:12px;
-  box-shadow:0 5px 25px rgba(22,119,255,.12);
-}
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;padding:12px 17px;font-weight:850;border-radius:12px;box-shadow:0 5px 25px rgba(22,119,255,.12)}
 .btn:hover{background:#2b87ff}
 .outline{background:#ffffff04;color:#fff;border-color:#34404f;box-shadow:none}
 .outline:hover{border-color:#4d617b;background:#ffffff08}
@@ -76,19 +38,8 @@ header{
 .orange{background:#3c2612;color:#ffb65f;border-color:#71461d}
 .small{padding:9px 12px;font-size:11px;border-radius:10px}
 
-.hero{
-  min-height:calc(100vh - 70px);
-  min-height:calc(100svh - 70px);
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:55px 20px;position:relative;overflow:hidden;
-  background:radial-gradient(circle at 50% 32%,rgba(20,103,220,.16),transparent 28%),linear-gradient(180deg,#07101c 0%,#05080d 75%);
-}
-.hero:before{
-  content:"";position:absolute;width:430px;height:430px;
-  border:1px solid rgba(75,163,255,.11);border-radius:50%;
-  left:50%;top:50%;transform:translate(-50%,-50%);
-  box-shadow:0 0 100px rgba(22,119,255,.06),inset 0 0 100px rgba(22,119,255,.025);
-}
+.hero{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:flex;align-items:center;justify-content:center;text-align:center;padding:55px 20px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 32%,rgba(20,103,220,.16),transparent 28%),linear-gradient(180deg,#07101c 0%,#05080d 75%)}
+.hero:before{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(75,163,255,.11);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 100px rgba(22,119,255,.06),inset 0 0 100px rgba(22,119,255,.025)}
 .hero-content{width:min(850px,100%);position:relative;z-index:2}
 .hero-logo{width:min(145px,38vw);height:min(145px,38vw);object-fit:contain;margin:0 auto 25px;filter:drop-shadow(0 15px 40px rgba(0,0,0,.55))}
 .eyebrow{color:#aab7c8;letter-spacing:3px;font-size:10px;font-weight:900}
@@ -239,6 +190,20 @@ canvas{width:100%;height:100%;display:block}
 .section-mini-title{font-size:12px;font-weight:950;color:#aebdd0;margin:17px 0 8px;letter-spacing:.5px}
 .trend-mark{font-size:17px;font-weight:950;line-height:1}
 
+/* TRAINING SCHEDULE */
+.training-section{max-width:1450px;margin:0 auto;padding:35px 5% 55px}
+.training-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.training-card{background:linear-gradient(145deg,#111a25,#090e15);border:1px solid #29384a;border-radius:15px;padding:17px}
+.training-card h3{margin:0 0 12px;font-size:17px;font-weight:950}
+.training-category{color:var(--blue2);font-size:10px;font-weight:900;letter-spacing:1px;margin-bottom:8px}
+.training-info{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #253140;font-size:12px}
+.training-info span{color:#8290a1}
+.training-info strong{color:#f2f6fb;text-align:right}
+.training-admin-card{background:linear-gradient(145deg,#111821,#090d12);border:1px solid #273342;border-radius:13px;padding:14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.training-admin-info{flex:1;min-width:150px}
+.training-admin-info strong{display:block;margin-bottom:6px}
+.training-admin-info small{color:#8995a5}
+
 #toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#f5f7fa;color:#10151b;padding:12px 17px;z-index:200;max-width:90%;font-size:11px;font-weight:800;border-radius:12px;box-shadow:0 10px 40px #0009;text-align:center}
 
 @media(max-width:1000px){
@@ -254,6 +219,7 @@ canvas{width:100%;height:100%;display:block}
   .analysis-detail{grid-template-columns:1fr}
   .profile-card{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px}
   .profile-photo{height:180px}
+  .training-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px){
   header{height:61px;padding:0 4%}
@@ -289,6 +255,8 @@ canvas{width:100%;height:100%;display:block}
   .size-box span{font-size:9px}
   .order-status-actions button{font-size:9px}
   .match-meta{grid-template-columns:1fr 1fr}
+  .training-section{padding:25px 4%}
+  .training-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -324,20 +292,40 @@ canvas{width:100%;height:100%;display:block}
 </section>
 
 <section id="shopPage" class="section hidden">
-  <div class="heading"><div><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2 id="shopTitle">OFFICIAL STORE</h2></div><button class="btn outline small" onclick="showPage('home')">BACK HOME</button></div>
+  <div class="heading">
+    <div><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2 id="shopTitle">OFFICIAL STORE</h2></div>
+    <button class="btn outline small" onclick="showPage('home')">BACK HOME</button>
+  </div>
   <p id="shopDescription" class="muted"></p>
   <div id="productsGrid" class="products"></div>
 </section>
 
 <section id="analysisPage" class="section hidden">
-  <div class="heading"><div><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2>PLAYER ANALYSIS</h2></div><button class="btn outline small" onclick="showPage('home')">BACK HOME</button></div>
+  <div class="heading">
+    <div><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2>PLAYER ANALYSIS</h2></div>
+    <button class="btn outline small" onclick="showPage('home')">BACK HOME</button>
+  </div>
   <p class="muted">Follow player profiles, attendance and performance statistics.</p>
   <div id="upcomingMatches"></div>
+
+  <div class="training-section">
+    <div class="heading">
+      <div>
+        <div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div>
+        <h2>TRAINING SCHEDULE</h2>
+      </div>
+    </div>
+    <div id="trainingSchedule" class="training-grid"></div>
+  </div>
+
   <div id="playersGrid" class="players-grid"></div>
 </section>
 
 <section id="adminPage" class="section hidden">
-  <div class="heading"><div><div class="eyebrow">PRIVATE AREA</div><h2>ADMIN PANEL</h2></div><button class="btn outline small" onclick="logout()">LOG OUT</button></div>
+  <div class="heading">
+    <div><div class="eyebrow">PRIVATE AREA</div><h2>ADMIN PANEL</h2></div>
+    <button class="btn outline small" onclick="logout()">LOG OUT</button>
+  </div>
   <div id="connectionNotice" class="notice"></div>
   <div class="admin-layout">
     <nav class="admin-nav">
@@ -346,6 +334,7 @@ canvas{width:100%;height:100%;display:block}
       <button class="btn outline" data-tab="orders" onclick="openTab('orders')">Orders</button>
       <button class="btn outline" data-tab="analysis" onclick="openTab('analysis')">Analysis</button>
       <button class="btn outline" data-tab="matches" onclick="openTab('matches')">MATCH</button>
+      <button class="btn outline" data-tab="training" onclick="openTab('training')">Training</button>
       <button class="btn outline" data-tab="customize" onclick="openTab('customize')">Customize</button>
       <button class="btn outline" data-tab="settings" onclick="openTab('settings')">Settings</button>
     </nav>
@@ -358,15 +347,20 @@ canvas{width:100%;height:100%;display:block}
 
 <div id="passwordOverlay" class="overlay hidden">
   <form class="modal" onsubmit="login(event)">
-    <h2>ADMIN ACCESS</h2><p class="muted">Enter your academy administrator password.</p>
+    <h2>ADMIN ACCESS</h2>
+    <p class="muted">Enter your academy administrator password.</p>
     <div class="field"><label>PASSWORD</label><input id="passwordInput" type="password" required autocomplete="current-password"></div>
-    <div class="row"><button class="btn outline" type="button" onclick="closePassword()">CANCEL</button><button class="btn" type="submit">ENTER</button></div>
+    <div class="row">
+      <button class="btn outline" type="button" onclick="closePassword()">CANCEL</button>
+      <button class="btn" type="submit">ENTER</button>
+    </div>
   </form>
 </div>
 
 <div id="orderOverlay" class="overlay hidden">
   <form class="modal" onsubmit="submitOrder(event)">
-    <h2>PLACE YOUR ORDER</h2><p id="orderSummary" class="muted"></p>
+    <h2>PLACE YOUR ORDER</h2>
+    <p id="orderSummary" class="muted"></p>
     <div id="sizeField" class="field hidden"><label>SIZE *</label><select id="customerSize" onchange="updateOrderAvailability()"></select></div>
     <div id="numberField" class="field hidden"><label>PLAYER NUMBER *</label><div id="numberSelector" class="number-grid"></div><input id="customerNumber" type="hidden"></div>
     <div class="field"><label>FULL NAME *</label><input id="customerName" maxlength="100" required autocomplete="name"></div>
@@ -376,16 +370,24 @@ canvas{width:100%;height:100%;display:block}
     <div id="orderStockInfo" class="stock"></div>
     <div class="field"><label>PLAYER NAME (OPTIONAL)</label><input id="customerPlayerName" maxlength="80" placeholder="Nom du joueur"></div>
     <div class="field"><label>NOTES (OPTIONAL)</label><textarea id="customerNotes" maxlength="500"></textarea></div>
-    <div class="row"><button class="btn outline" type="button" onclick="closeOrder()">CANCEL</button><button class="btn" type="submit">CONFIRM ORDER</button></div>
+    <div class="row">
+      <button class="btn outline" type="button" onclick="closeOrder()">CANCEL</button>
+      <button class="btn" type="submit">CONFIRM ORDER</button>
+    </div>
   </form>
 </div>
 
-<div id="productDetailOverlay" class="overlay hidden" onclick="if(event.target===this)closeProductDetails()"><div class="modal product-modal"><div id="productDetailContent"></div></div></div>
-<div id="playerDetailOverlay" class="overlay hidden" onclick="if(event.target===this)closePlayerDetails()"><div class="modal product-modal"><div id="playerDetailContent"></div></div></div>
+<div id="productDetailOverlay" class="overlay hidden" onclick="if(event.target===this)closeProductDetails()">
+  <div class="modal product-modal"><div id="productDetailContent"></div></div>
+</div>
+<div id="playerDetailOverlay" class="overlay hidden" onclick="if(event.target===this)closePlayerDetails()">
+  <div class="modal product-modal"><div id="playerDetailContent"></div></div>
+</div>
 <div id="toast" class="hidden" role="status" aria-live="polite"></div>
 
 <script>
 /* AZMOUR FOOTBALL ACADEMY — Firebase + LocalStorage */
+
 const STAFF_PASSWORD="AZMOUR 2026";
 const SIZES=["S","M","L","XL","XXL"];
 const PLAYER_TRAITS=["المنقذ","المنضبط","صانع اللعب","الهداف","حارس المرمى","المتصدي","المتميز","المهاري","السريع","الذكي","الأيقوني"];
@@ -401,258 +403,1556 @@ const firebaseConfig={
   appId:"1:377590792321:web:f15a244aa0db16a7884d80",
   measurementId:"G-QSB0BL3ECE"
 };
+
 const SDK="https://www.gstatic.com/firebasejs/10.14.1/";
 const configured=firebaseConfig.apiKey.startsWith("AIza")&&!firebaseConfig.projectId.startsWith("PASTE_")&&!firebaseConfig.databaseURL.startsWith("PASTE_")&&!firebaseConfig.storageBucket.startsWith("PASTE_");
 
 const defaults={
-  settings:{heroTag:"AZMOUR FOOTBALL ACADEMY",heroTitle:"AZMOUR FOOTBALL ACADEMY",heroDescription:"Official academy store and player performance analysis.",shopTitle:"OFFICIAL STORE",shopDescription:"Official products of Azmour Football Academy.",footerText:"AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE",currency:"TND",academyLogo:""},
-  products:[],orders:[],players:[],matches:[]
+  settings:{
+    heroTag:"AZMOUR FOOTBALL ACADEMY",
+    heroTitle:"AZMOUR FOOTBALL ACADEMY",
+    heroDescription:"Official academy store and player performance analysis.",
+    shopTitle:"OFFICIAL STORE",
+    shopDescription:"Official products of Azmour Football Academy.",
+    footerText:"AZMOUR FOOTBALL ACADEMY · OFFICIAL STORE",
+    currency:"TND",
+    academyLogo:""
+  },
+  products:[],
+  orders:[],
+  players:[],
+  matches:[],
+  trainingSessions:[]
 };
+
 let state=JSON.parse(JSON.stringify(defaults));
 let db=null,storage=null,cloudReady=false,loggedIn=false,activeTab="dashboard";
 let editingProduct=null,editingPlayer=null,editingMatch=null,selectedProduct=null,toastTimer=null;
+
 const $=id=>document.getElementById(id);
+
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function imageURL(v){if(!v)return "";if(String(v).startsWith("data:image/"))return String(v);try{const u=new URL(v,location.href);if(["https:","http:"].includes(u.protocol))return u.href}catch(e){}return ""}
-function money(v){return (Number(v)||0).toLocaleString(undefined,{maximumFractionDigits:3})+" "+(state.settings.currency||"TND")}
-function normalizeSizes(p){const out={};SIZES.forEach(s=>out[s]=Math.max(0,Math.floor(Number(p?.sizes?.[s])||0)));return out}
-function stockOf(p){return Object.values(normalizeSizes(p)).reduce((a,b)=>a+b,0)}
-function stockForSize(p,size){return normalizeSizes(p)[size]||0}
-function sizeSummary(p){const s=normalizeSizes(p);return SIZES.filter(x=>s[x]>0).map(x=>`${x}: ${s[x]}`).join(" · ")}
-function normalizeProduct(p){const copy={...p};if(!copy.sizes||typeof copy.sizes!=="object"){copy.legacyStock=Math.max(0,Math.floor(Number(copy.stock)||0));copy.sizes=normalizeSizes({})}else copy.sizes=normalizeSizes(copy);return copy}
-function normalizePlayer(p){return {...p,traits:Array.isArray(p.traits)?p.traits:[],weaknesses:Array.isArray(p.weaknesses)?p.weaknesses:[],trend:["up","down","stable"].includes(p.trend)?p.trend:"stable",stats:p.stats&&typeof p.stats==="object"?p.stats:{}}}
-function normalizeState(d){return {settings:{...defaults.settings,...(d?.settings||{})},products:Array.isArray(d?.products)?d.products.map(normalizeProduct):[],orders:Array.isArray(d?.orders)?d.orders:[],players:Array.isArray(d?.players)?d.players.map(normalizePlayer):[],matches:Array.isArray(d?.matches)?d.matches:[]}}
-function notify(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3000)}
-function saveLocal(){try{localStorage.setItem("azmour_academy_store",JSON.stringify(state))}catch(e){notify("Storage is full. Use smaller images.")}}
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem("azmour_academy_store")||"null");if(d)state=normalizeState(d)}catch(e){}}
-async function saveState(){state=normalizeState(state);saveLocal();renderStore();renderPlayers();renderUpcomingMatches();if(cloudReady){try{await db.ref("azmourAcademy").set(state)}catch(e){console.error(e);notify("Cloud save failed.")}}updateNotice()}
+
+function esc(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function imageURL(v){
+  if(!v)return "";
+  if(String(v).startsWith("data:image/"))return String(v);
+  try{
+    const u=new URL(v,location.href);
+    if(["https:","http:"].includes(u.protocol))return u.href;
+  }catch(e){}
+  return "";
+}
+
+function money(v){
+  return (Number(v)||0).toLocaleString(undefined,{maximumFractionDigits:3})+" "+(state.settings.currency||"TND");
+}
+
+function normalizeSizes(p){
+  const out={};
+  SIZES.forEach(s=>out[s]=Math.max(0,Math.floor(Number(p?.sizes?.[s])||0)));
+  return out;
+}
+
+function stockOf(p){
+  return Object.values(normalizeSizes(p)).reduce((a,b)=>a+b,0);
+}
+
+function stockForSize(p,size){
+  return normalizeSizes(p)[size]||0;
+}
+
+function sizeSummary(p){
+  const s=normalizeSizes(p);
+  return SIZES.filter(x=>s[x]>0).map(x=>`${x}: ${s[x]}`).join(" · ");
+}
+
+function normalizeProduct(p){
+  const copy={...p};
+  if(!copy.sizes||typeof copy.sizes!=="object"){
+    copy.legacyStock=Math.max(0,Math.floor(Number(copy.stock)||0));
+    copy.sizes=normalizeSizes({});
+  }else{
+    copy.sizes=normalizeSizes(copy);
+  }
+  return copy;
+}
+
+function normalizePlayer(p){
+  return {
+    ...p,
+    traits:Array.isArray(p.traits)?p.traits:[],
+    weaknesses:Array.isArray(p.weaknesses)?p.weaknesses:[],
+    trend:["up","down","stable"].includes(p.trend)?p.trend:"stable",
+    stats:p.stats&&typeof p.stats==="object"?p.stats:{}
+  };
+}
+
+function normalizeState(d){
+  return {
+    settings:{...defaults.settings,...(d?.settings||{})},
+    products:Array.isArray(d?.products)?d.products.map(normalizeProduct):[],
+    orders:Array.isArray(d?.orders)?d.orders:[],
+    players:Array.isArray(d?.players)?d.players.map(normalizePlayer):[],
+    matches:Array.isArray(d?.matches)?d.matches:[],
+    trainingSessions:Array.isArray(d?.trainingSessions)?d.trainingSessions:[]
+  };
+}
+
+function notify(message){
+  $("toast").textContent=message;
+  $("toast").classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3000);
+}
+
+function saveLocal(){
+  try{
+    localStorage.setItem("azmour_academy_store",JSON.stringify(state));
+  }catch(e){
+    notify("Storage is full. Use smaller images.");
+  }
+}
+
+function loadLocal(){
+  try{
+    const d=JSON.parse(localStorage.getItem("azmour_academy_store")||"null");
+    if(d)state=normalizeState(d);
+  }catch(e){}
+}
+
+async function saveState(){
+  state=normalizeState(state);
+  saveLocal();
+  renderStore();
+  renderPlayers();
+  renderUpcomingMatches();
+  renderTrainingSchedule();
+
+  if(cloudReady){
+    try{
+      await db.ref("azmourAcademy").set(state);
+    }catch(e){
+      console.error(e);
+      notify("Cloud save failed.");
+    }
+  }
+  updateNotice();
+}
 
 function renderSettings(){
   const s=state.settings;
   $("heroTag").textContent=s.heroTag;
   $("heroTitle").innerHTML=esc(s.heroTitle).replace(/FOOTBALL ACADEMY/,'<span>FOOTBALL ACADEMY</span>');
-  $("heroDescription").textContent=s.heroDescription;$("shopTitle").textContent=s.shopTitle;$("shopDescription").textContent=s.shopDescription;$("footerText").textContent=s.footerText;
+  $("heroDescription").textContent=s.heroDescription;
+  $("shopTitle").textContent=s.shopTitle;
+  $("shopDescription").textContent=s.shopDescription;
+  $("footerText").textContent=s.footerText;
   document.title=(s.heroTitle||"AZMOUR FOOTBALL ACADEMY")+" | Official Academy";
-  const logo=imageURL(s.academyLogo),headerLogo=$("headerLogo"),heroLogo=$("heroLogo");
-  if(logo){headerLogo.src=logo;headerLogo.classList.add("show");heroLogo.src=logo;heroLogo.classList.remove("hidden")}
-  else{headerLogo.classList.remove("show");heroLogo.classList.add("hidden")}
+
+  const logo=imageURL(s.academyLogo);
+  const headerLogo=$("headerLogo"),heroLogo=$("heroLogo");
+
+  if(logo){
+    headerLogo.src=logo;
+    headerLogo.classList.add("show");
+    heroLogo.src=logo;
+    heroLogo.classList.remove("hidden");
+  }else{
+    headerLogo.classList.remove("show");
+    heroLogo.classList.add("hidden");
+  }
 }
+
 function showPage(page){
-  $("homePage").classList.toggle("hidden",page!=="home");$("shopPage").classList.toggle("hidden",page!=="shop");$("analysisPage").classList.toggle("hidden",page!=="analysis");$("adminPage").classList.toggle("hidden",page!=="admin");
-  if(page==="shop")renderStore();if(page==="analysis"){renderPlayers();renderUpcomingMatches()}if(page==="admin"&&loggedIn)renderAdmin();
+  $("homePage").classList.toggle("hidden",page!=="home");
+  $("shopPage").classList.toggle("hidden",page!=="shop");
+  $("analysisPage").classList.toggle("hidden",page!=="analysis");
+  $("adminPage").classList.toggle("hidden",page!=="admin");
+
+  if(page==="shop")renderStore();
+
+  if(page==="analysis"){
+    renderPlayers();
+    renderUpcomingMatches();
+    renderTrainingSchedule();
+  }
+
+  if(page==="admin"&&loggedIn)renderAdmin();
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
-function openAdmin(){if(loggedIn){showPage("admin");return}$("passwordInput").value="";$("passwordOverlay").classList.remove("hidden");setTimeout(()=>$("passwordInput").focus(),100)}
-function closePassword(){$("passwordOverlay").classList.add("hidden")}
-function login(e){e.preventDefault();if($("passwordInput").value!==STAFF_PASSWORD){notify("Incorrect password.");return}loggedIn=true;closePassword();showPage("admin");notify("Welcome to AZMOUR admin.")}
-function logout(){loggedIn=false;editingProduct=null;editingPlayer=null;editingMatch=null;showPage("home")}
+
+function openAdmin(){
+  if(loggedIn){
+    showPage("admin");
+    return;
+  }
+  $("passwordInput").value="";
+  $("passwordOverlay").classList.remove("hidden");
+  setTimeout(()=>$("passwordInput").focus(),100);
+}
+
+function closePassword(){
+  $("passwordOverlay").classList.add("hidden");
+}
+
+function login(e){
+  e.preventDefault();
+
+  if($("passwordInput").value!==STAFF_PASSWORD){
+    notify("Incorrect password.");
+    return;
+  }
+
+  loggedIn=true;
+  closePassword();
+  showPage("admin");
+  notify("Welcome to AZMOUR admin.");
+}
+
+function logout(){
+  loggedIn=false;
+  editingProduct=null;
+  editingPlayer=null;
+  editingMatch=null;
+  showPage("home");
+}
 
 /* STORE */
+
 function renderStore(){
-  renderSettings();const list=state.products.filter(p=>p&&p.active!==false);
+  renderSettings();
+
+  const list=state.products.filter(p=>p&&p.active!==false);
+
   $("productsGrid").innerHTML=list.length?list.map(p=>{
-    const totalStock=stockOf(p),sold=totalStock<=0,stockClass=sold?"sold":totalStock<=3?"low":"";
+    const totalStock=stockOf(p);
+    const sold=totalStock<=0;
+    const stockClass=sold?"sold":totalStock<=3?"low":"";
     const stockText=sold?"OUT OF STOCK":totalStock<=3?`ONLY ${totalStock} LEFT`:`${totalStock} AVAILABLE`;
-    const img=imageURL(p.image),promo=p.promo===true?`<div><span class="promo-old">${money(p.oldPrice)}</span><span class="promo-new">${money(p.price)}</span></div>`:`<div class="price">${money(p.price)}</div>`;
-    return `<article class="product"><div class="product-image" onclick="openProductDetails('${esc(p.id)}')">${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">`:`<div style="width:100%;height:100%;display:grid;place-items:center;color:#697585;font-size:10px;letter-spacing:1px">PRODUCT IMAGE</div>`}</div><div class="product-info"><h3>${esc(p.name)}</h3><div class="description">${esc(p.description||"")}</div>${promo}<div class="stock ${stockClass}">${stockText}</div>${sizeSummary(p)?`<div class="sizes-mini">SIZES · ${esc(sizeSummary(p))}</div>`:""}<button class="btn ${sold?"outline":""}" ${sold?"disabled":""} onclick="openOrder('${esc(p.id)}')">${sold?"SOLD OUT":"ORDER NOW"}</button></div></article>`;
+    const img=imageURL(p.image);
+
+    const promo=p.promo===true
+      ?`<div><span class="promo-old">${money(p.oldPrice)}</span><span class="promo-new">${money(p.price)}</span></div>`
+      :`<div class="price">${money(p.price)}</div>`;
+
+    return `
+      <article class="product">
+        <div class="product-image" onclick="openProductDetails('${esc(p.id)}')">
+          ${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">`:`<div style="width:100%;height:100%;display:grid;place-items:center;color:#697585;font-size:10px;letter-spacing:1px">PRODUCT IMAGE</div>`}
+        </div>
+        <div class="product-info">
+          <h3>${esc(p.name)}</h3>
+          <div class="description">${esc(p.description||"")}</div>
+          ${promo}
+          <div class="stock ${stockClass}">${stockText}</div>
+          ${sizeSummary(p)?`<div class="sizes-mini">SIZES · ${esc(sizeSummary(p))}</div>`:""}
+          <button class="btn ${sold?"outline":""}" ${sold?"disabled":""} onclick="openOrder('${esc(p.id)}')">${sold?"SOLD OUT":"ORDER NOW"}</button>
+        </div>
+      </article>
+    `;
   }).join(""):`<div class="empty">No products available yet.</div>`;
 }
+
 function openProductDetails(id){
-  const p=state.products.find(x=>x.id===id&&x.active!==false);if(!p){notify("Product unavailable.");return}
-  const totalStock=stockOf(p),img=imageURL(p.image);
-  const priceHTML=p.promo===true?`<div><span class="promo-old">${money(p.oldPrice)}</span><span class="promo-new">${money(p.price)}</span></div>`:`<div class="detail-price">${money(p.price)}</div>`;
-  const sizesHTML=p.enableSizes?`<div style="margin:22px 0"><div class="eyebrow" style="margin-bottom:9px">AVAILABLE SIZES</div><div style="display:flex;gap:7px;flex-wrap:wrap">${SIZES.map(s=>`<span style="border:1px solid #293544;background:#090d12;padding:8px 12px;border-radius:9px;font-size:10px;font-weight:900">${s} · ${stockForSize(p,s)}</span>`).join("")}</div></div>`:"";
-  $("productDetailContent").innerHTML=`<div class="detail-image"><button class="close-detail" onclick="closeProductDetails()">×</button>${img?`<img src="${esc(img)}" alt="${esc(p.name)}">`:`<div style="color:#687587;font-size:10px">PRODUCT IMAGE</div>`}</div><div class="detail-content"><div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div><h2>${esc(p.name)}</h2>${priceHTML}<div class="stock ${totalStock<=0?"sold":totalStock<=3?"low":""}">${totalStock<=0?"OUT OF STOCK":`${totalStock} AVAILABLE`}</div><div class="detail-description">${esc(p.description||"Official Azmour Football Academy product.")}</div>${sizesHTML}${p.enableNumber?`<div style="margin:18px 0;color:#8793a3;font-size:10px">PLAYER NUMBER AVAILABLE</div>`:""}${p.enablePlayerName?`<div style="margin:18px 0;color:#8793a3;font-size:10px">NOM DE JOUEUR AVAILABLE</div>`:""}<button class="btn ${totalStock<=0?"outline":""}" style="width:100%" ${totalStock<=0?"disabled":""} onclick="closeProductDetails();openOrder('${esc(p.id)}')">${totalStock<=0?"SOLD OUT":"ORDER THIS PRODUCT"}</button></div>`;
+  const p=state.products.find(x=>x.id===id&&x.active!==false);
+  if(!p){
+    notify("Product unavailable.");
+    return;
+  }
+
+  const totalStock=stockOf(p);
+  const img=imageURL(p.image);
+
+  const priceHTML=p.promo===true
+    ?`<div><span class="promo-old">${money(p.oldPrice)}</span><span class="promo-new">${money(p.price)}</span></div>`
+    :`<div class="detail-price">${money(p.price)}</div>`;
+
+  const sizesHTML=p.enableSizes?`
+    <div style="margin:22px 0">
+      <div class="eyebrow" style="margin-bottom:9px">AVAILABLE SIZES</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        ${SIZES.map(s=>`<span style="border:1px solid #293544;background:#090d12;padding:8px 12px;border-radius:9px;font-size:10px;font-weight:900">${s} · ${stockForSize(p,s)}</span>`).join("")}
+      </div>
+    </div>`:"";
+
+  $("productDetailContent").innerHTML=`
+    <div class="detail-image">
+      <button class="close-detail" onclick="closeProductDetails()">×</button>
+      ${img?`<img src="${esc(img)}" alt="${esc(p.name)}">`:`<div style="color:#687587;font-size:10px">PRODUCT IMAGE</div>`}
+    </div>
+    <div class="detail-content">
+      <div class="eyebrow">AZMOUR FOOTBALL ACADEMY</div>
+      <h2>${esc(p.name)}</h2>
+      ${priceHTML}
+      <div class="stock ${totalStock<=0?"sold":totalStock<=3?"low":""}">${totalStock<=0?"OUT OF STOCK":`${totalStock} AVAILABLE`}</div>
+      <div class="detail-description">${esc(p.description||"Official Azmour Football Academy product.")}</div>
+      ${sizesHTML}
+      ${p.enableNumber?`<div style="margin:18px 0;color:#8793a3;font-size:10px">PLAYER NUMBER AVAILABLE</div>`:""}
+      ${p.enablePlayerName?`<div style="margin:18px 0;color:#8793a3;font-size:10px">NOM DE JOUEUR AVAILABLE</div>`:""}
+      <button class="btn ${totalStock<=0?"outline":""}" style="width:100%" ${totalStock<=0?"disabled":""} onclick="closeProductDetails();openOrder('${esc(p.id)}')">${totalStock<=0?"SOLD OUT":"ORDER THIS PRODUCT"}</button>
+    </div>
+  `;
+
   $("productDetailOverlay").classList.remove("hidden");
 }
-function closeProductDetails(){$("productDetailOverlay").classList.add("hidden")}
+
+function closeProductDetails(){
+  $("productDetailOverlay").classList.add("hidden");
+}
 
 /* ORDER */
+
 function openOrder(id){
-  const p=state.products.find(x=>x.id===id);if(!p||p.active===false||stockOf(p)<=0){notify("Product unavailable.");return}
-  selectedProduct=id;$("orderSummary").textContent=p.name+" — "+money(p.price);
+  const p=state.products.find(x=>x.id===id);
+
+  if(!p||p.active===false||stockOf(p)<=0){
+    notify("Product unavailable.");
+    return;
+  }
+
+  selectedProduct=id;
+  $("orderSummary").textContent=p.name+" — "+money(p.price);
+
   ["customerName","customerPhone","customerAddress","customerNotes","customerPlayerName"].forEach(id=>$(id).value="");
-  $("customerQuantity").value="1";$("customerNumber").value="";setupSizeSelector(p);setupNumberSelector(p);updateOrderAvailability();$("orderOverlay").classList.remove("hidden");
+
+  $("customerQuantity").value="1";
+  $("customerNumber").value="";
+
+  setupSizeSelector(p);
+  setupNumberSelector(p);
+  updateOrderAvailability();
+
+  $("orderOverlay").classList.remove("hidden");
 }
+
 function setupSizeSelector(p){
-  const field=$("sizeField"),select=$("customerSize");if(!p.enableSizes){field.classList.add("hidden");select.innerHTML="";return}
-  field.classList.remove("hidden");select.innerHTML=`<option value="">SELECT SIZE</option>`+SIZES.map(s=>`<option value="${s}" ${stockForSize(p,s)<=0?"disabled":""}>${s} — ${stockForSize(p,s)} available</option>`).join("");
+  const field=$("sizeField");
+  const select=$("customerSize");
+
+  if(!p.enableSizes){
+    field.classList.add("hidden");
+    select.innerHTML="";
+    return;
+  }
+
+  field.classList.remove("hidden");
+
+  select.innerHTML=`<option value="">SELECT SIZE</option>`+
+    SIZES.map(s=>`<option value="${s}" ${stockForSize(p,s)<=0?"disabled":""}>${s} — ${stockForSize(p,s)} available</option>`).join("");
 }
+
 function setupNumberSelector(p){
-  const field=$("numberField"),grid=$("numberSelector");if(!p.enableNumber){field.classList.add("hidden");grid.innerHTML="";return}
-  field.classList.remove("hidden");const disabledNumbers=Array.isArray(p.disabledNumbers)?p.disabledNumbers:[];
-  grid.innerHTML=Array.from({length:99},(_,i)=>i+1).map(n=>{const disabled=disabledNumbers.includes(n);return `<button type="button" class="number-option ${disabled?"disabled":""}" ${disabled?"disabled":""} onclick="choosePlayerNumber(${n})">${n}</button>`}).join("");
+  const field=$("numberField");
+  const grid=$("numberSelector");
+
+  if(!p.enableNumber){
+    field.classList.add("hidden");
+    grid.innerHTML="";
+    return;
+  }
+
+  field.classList.remove("hidden");
+
+  const disabledNumbers=Array.isArray(p.disabledNumbers)?p.disabledNumbers:[];
+
+  grid.innerHTML=Array.from({length:99},(_,i)=>i+1).map(n=>{
+    const disabled=disabledNumbers.includes(n);
+    return `<button type="button" class="number-option ${disabled?"disabled":""}" ${disabled?"disabled":""} onclick="choosePlayerNumber(${n})">${n}</button>`;
+  }).join("");
 }
-function choosePlayerNumber(n){$("customerNumber").value=String(n);document.querySelectorAll(".number-option").forEach(btn=>btn.classList.toggle("active",Number(btn.textContent.trim())===n))}
+
+function choosePlayerNumber(n){
+  $("customerNumber").value=String(n);
+  document.querySelectorAll(".number-option").forEach(btn=>{
+    btn.classList.toggle("active",Number(btn.textContent.trim())===n);
+  });
+}
+
 function updateOrderAvailability(){
-  const p=state.products.find(x=>x.id===selectedProduct);if(!p)return;let available=stockOf(p);
-  if(p.enableSizes){const size=$("customerSize").value;if(!size){$("orderStockInfo").textContent="Choose a size first.";$("customerQuantity").max="0";return}available=stockForSize(p,size)}
-  $("customerQuantity").max=String(available);$("orderStockInfo").textContent=available>0?`${available} available`:"This option is out of stock.";
+  const p=state.products.find(x=>x.id===selectedProduct);
+  if(!p)return;
+
+  let available=stockOf(p);
+
+  if(p.enableSizes){
+    const size=$("customerSize").value;
+
+    if(!size){
+      $("orderStockInfo").textContent="Choose a size first.";
+      $("customerQuantity").max="0";
+      return;
+    }
+
+    available=stockForSize(p,size);
+  }
+
+  $("customerQuantity").max=String(available);
+  $("orderStockInfo").textContent=available>0?`${available} available`:"This option is out of stock.";
 }
+
 async function submitOrder(e){
-  e.preventDefault();const p=state.products.find(x=>x.id===selectedProduct);if(!p||p.active===false){notify("Product unavailable.");return}
-  const size=p.enableSizes?$("customerSize").value:"";if(p.enableSizes&&!size){notify("Choose a size.");return}
-  const number=p.enableNumber?Number($("customerNumber").value):null;if(p.enableNumber&&(!number||number<1)){notify("Choose the player number.");return}
-  const disabledNumbers=Array.isArray(p.disabledNumbers)?p.disabledNumbers:[];if(p.enableNumber&&disabledNumbers.includes(number)){notify("This number is not available.");return}
-  const available=p.enableSizes?stockForSize(p,size):stockOf(p),qty=Number($("customerQuantity").value);
-  if(!Number.isInteger(qty)||qty<1||qty>available){notify(`Only ${available} available.`);return}
-  const customer={name:$("customerName").value.trim(),phone:$("customerPhone").value.trim(),address:$("customerAddress").value.trim(),playerName:$("customerPlayerName").value.trim(),notes:$("customerNotes").value.trim()};
-  if(!customer.name||!customer.phone||!customer.address){notify("Complete all required fields.");return}
-  const item={productId:p.id,name:p.name,price:Number(p.price)||0,quantity:qty,size:size||null,playerNumber:number||null,playerName:customer.playerName||null};
+  e.preventDefault();
+
+  const p=state.products.find(x=>x.id===selectedProduct);
+
+  if(!p||p.active===false){
+    notify("Product unavailable.");
+    return;
+  }
+
+  const size=p.enableSizes?$("customerSize").value:"";
+
+  if(p.enableSizes&&!size){
+    notify("Choose a size.");
+    return;
+  }
+
+  const number=p.enableNumber?Number($("customerNumber").value):null;
+
+  if(p.enableNumber&&(!number||number<1)){
+    notify("Choose the player number.");
+    return;
+  }
+
+  const disabledNumbers=Array.isArray(p.disabledNumbers)?p.disabledNumbers:[];
+
+  if(p.enableNumber&&disabledNumbers.includes(number)){
+    notify("This number is not available.");
+    return;
+  }
+
+  const available=p.enableSizes?stockForSize(p,size):stockOf(p);
+  const qty=Number($("customerQuantity").value);
+
+  if(!Number.isInteger(qty)||qty<1||qty>available){
+    notify(`Only ${available} available.`);
+    return;
+  }
+
+  const customer={
+    name:$("customerName").value.trim(),
+    phone:$("customerPhone").value.trim(),
+    address:$("customerAddress").value.trim(),
+    playerName:$("customerPlayerName").value.trim(),
+    notes:$("customerNotes").value.trim()
+  };
+
+  if(!customer.name||!customer.phone||!customer.address){
+    notify("Complete all required fields.");
+    return;
+  }
+
+  const item={
+    productId:p.id,
+    name:p.name,
+    price:Number(p.price)||0,
+    quantity:qty,
+    size:size||null,
+    playerNumber:number||null,
+    playerName:customer.playerName||null
+  };
+
   if(p.enableSizes)p.sizes[size]=stockForSize(p,size)-qty;
-  const order={id:uid(),createdAt:new Date().toISOString(),status:"New",customer,items:[item],total:(Number(p.price)||0)*qty,stockDeducted:true};
-  state.orders.unshift(order);closeOrder();await saveState();notify(cloudReady?"Order submitted successfully.":"Order saved on this device.");showPage("shop");
+
+  const order={
+    id:uid(),
+    createdAt:new Date().toISOString(),
+    status:"New",
+    customer,
+    items:[item],
+    total:(Number(p.price)||0)*qty,
+    stockDeducted:true
+  };
+
+  state.orders.unshift(order);
+  closeOrder();
+  await saveState();
+  notify(cloudReady?"Order submitted successfully.":"Order saved on this device.");
+  showPage("shop");
 }
-function closeOrder(){$("orderOverlay").classList.add("hidden");selectedProduct=null}
+
+function closeOrder(){
+  $("orderOverlay").classList.add("hidden");
+  selectedProduct=null;
+}
 
 /* ADMIN CORE */
-function updateNotice(){const n=$("connectionNotice");if(n)n.textContent=cloudReady?"CLOUD CONNECTED — products, orders, players and matches are synchronized.":"LOCAL MODE — data is saved on this device. Connect Firebase for cloud synchronization."}
-function openTab(tab){activeTab=tab;document.querySelectorAll(".admin-nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));renderAdmin()}
+
+function updateNotice(){
+  const n=$("connectionNotice");
+  if(n)n.textContent=cloudReady
+    ?"CLOUD CONNECTED — products, orders, players, matches and training schedules are synchronized."
+    :"LOCAL MODE — data is saved on this device. Connect Firebase for cloud synchronization.";
+}
+
+function openTab(tab){
+  activeTab=tab;
+  document.querySelectorAll(".admin-nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.tab===tab);
+  });
+  renderAdmin();
+}
+
 function renderAdmin(){
-  if(!loggedIn)return;updateNotice();
+  if(!loggedIn)return;
+
+  updateNotice();
+
   const content=$("adminContent");
+
   if(activeTab==="dashboard")content.innerHTML=renderDashboard();
   if(activeTab==="products")content.innerHTML=renderProductsAdmin();
   if(activeTab==="orders")content.innerHTML=renderOrdersAdmin();
   if(activeTab==="analysis")content.innerHTML=renderAnalysisAdmin();
   if(activeTab==="matches")content.innerHTML=renderMatchesAdmin();
+  if(activeTab==="training")content.innerHTML=renderTrainingAdmin();
   if(activeTab==="customize")content.innerHTML=renderCustomizeAdmin();
   if(activeTab==="settings")content.innerHTML=renderSettingsAdmin();
 }
-function renderDashboard(){return `<h3>Academy overview</h3><div class="stats"><div class="stat"><span>PLAYERS</span><strong>${state.players.length}</strong></div><div class="stat"><span>PRODUCTS</span><strong>${state.products.length}</strong></div><div class="stat"><span>ORDERS</span><strong>${state.orders.length}</strong></div><div class="stat"><span>MATCHES</span><strong>${state.matches.length}</strong></div></div><div class="notice">Use the menu to manage products, orders, player analysis and match schedules.</div>`}
+
+function renderDashboard(){
+  return `
+    <h3>Academy overview</h3>
+    <div class="stats">
+      <div class="stat"><span>PLAYERS</span><strong>${state.players.length}</strong></div>
+      <div class="stat"><span>PRODUCTS</span><strong>${state.products.length}</strong></div>
+      <div class="stat"><span>ORDERS</span><strong>${state.orders.length}</strong></div>
+      <div class="stat"><span>MATCHES</span><strong>${state.matches.length}</strong></div>
+    </div>
+    <div class="notice">Use the menu to manage products, orders, player analysis, match schedules and training schedules.</div>
+  `;
+}
+
 function renderProductsAdmin(){
-  return `<div class="heading"><h3>Products</h3><button class="btn small" onclick="productForm()">+ ADD PRODUCT</button></div>${state.products.map(p=>`<div class="admin-product"><img src="${esc(imageURL(p.image))}" alt=""><div class="admin-product-info"><strong>${esc(p.name)}</strong><small>${money(p.price)} · ${stockOf(p)} stock</small></div><div class="admin-product-actions"><button class="btn outline small" onclick="productForm('${esc(p.id)}')">EDIT</button><button class="btn danger small" onclick="deleteProduct('${esc(p.id)}')">DELETE</button></div></div>`).join("")||`<div class="empty">No products yet.</div>`}
+  return `
+    <div class="heading">
+      <h3>Products</h3>
+      <button class="btn small" onclick="productForm()">+ ADD PRODUCT</button>
+    </div>
+    ${state.products.map(p=>`
+      <div class="admin-product">
+        <img src="${esc(imageURL(p.image))}" alt="">
+        <div class="admin-product-info">
+          <strong>${esc(p.name)}</strong>
+          <small>${money(p.price)} · ${stockOf(p)} stock</small>
+        </div>
+        <div class="admin-product-actions">
+          <button class="btn outline small" onclick="productForm('${esc(p.id)}')">EDIT</button>
+          <button class="btn danger small" onclick="deleteProduct('${esc(p.id)}')">DELETE</button>
+        </div>
+      </div>
+    `).join("")||`<div class="empty">No products yet.</div>`}
+  `;
+}
+
 function productForm(id){
-  const p=state.products.find(x=>x.id===id)||{name:"",description:"",price:0,oldPrice:0,image:"",active:true,promo:false,enableSizes:false,enableNumber:false,enablePlayerName:false,sizes:{},disabledNumbers:[]};
-  const html=`<div class="modal" style="width:min(650px,100%)"><h2>${id?"Edit":"Add"} product</h2><div class="field"><label>NAME</label><input id="pfName" value="${esc(p.name)}"></div><div class="field"><label>DESCRIPTION</label><textarea id="pfDescription">${esc(p.description)}</textarea></div><div class="row"><div class="field"><label>PRICE</label><input id="pfPrice" type="number" step=".001" value="${Number(p.price)||0}"></div><div class="field"><label>OLD PRICE</label><input id="pfOldPrice" type="number" step=".001" value="${Number(p.oldPrice)||0}"></div></div><div class="field"><label>IMAGE URL</label><input id="pfImage" value="${esc(p.image)}"></div><div class="check"><input id="pfPromo" type="checkbox" ${p.promo?"checked":""}><label for="pfPromo">Enable promotion</label></div><div class="check"><input id="pfSizes" type="checkbox" ${p.enableSizes?"checked":""}><label for="pfSizes">Enable sizes and stock</label></div><div class="size-grid">${SIZES.map(s=>`<div class="size-box"><span>${s}</span><input id="pfSize${s}" type="number" min="0" value="${stockForSize(p,s)}"></div>`).join("")}</div><div class="check"><input id="pfNumber" type="checkbox" ${p.enableNumber?"checked":""}><label for="pfNumber">Enable player number</label></div><div class="check"><input id="pfPlayerName" type="checkbox" ${p.enablePlayerName?"checked":""}><label for="pfPlayerName">Enable player name</label></div><div class="field"><label>DISABLED NUMBERS (COMMA SEPARATED)</label><input id="pfDisabledNumbers" value="${(p.disabledNumbers||[]).join(",")}"></div><div class="check"><input id="pfActive" type="checkbox" ${p.active!==false?"checked":""}><label for="pfActive">Product active</label></div><div class="row" style="margin-top:18px"><button class="btn outline" onclick="renderAdmin()">CANCEL</button><button class="btn" onclick="saveProduct('${esc(id||"")}')">SAVE PRODUCT</button></div></div>`;
+  const p=state.products.find(x=>x.id===id)||{
+    name:"",description:"",price:0,oldPrice:0,image:"",
+    active:true,promo:false,enableSizes:false,enableNumber:false,
+    enablePlayerName:false,sizes:{},disabledNumbers:[]
+  };
+
+  const html=`
+    <div class="modal" style="width:min(650px,100%)">
+      <h2>${id?"Edit":"Add"} product</h2>
+      <div class="field"><label>NAME</label><input id="pfName" value="${esc(p.name)}"></div>
+      <div class="field"><label>DESCRIPTION</label><textarea id="pfDescription">${esc(p.description)}</textarea></div>
+      <div class="row">
+        <div class="field"><label>PRICE</label><input id="pfPrice" type="number" step=".001" value="${Number(p.price)||0}"></div>
+        <div class="field"><label>OLD PRICE</label><input id="pfOldPrice" type="number" step=".001" value="${Number(p.oldPrice)||0}"></div>
+      </div>
+      <div class="field"><label>IMAGE URL</label><input id="pfImage" value="${esc(p.image)}"></div>
+      <div class="check"><input id="pfPromo" type="checkbox" ${p.promo?"checked":""}><label for="pfPromo">Enable promotion</label></div>
+      <div class="check"><input id="pfSizes" type="checkbox" ${p.enableSizes?"checked":""}><label for="pfSizes">Enable sizes and stock</label></div>
+      <div class="size-grid">
+        ${SIZES.map(s=>`<div class="size-box"><span>${s}</span><input id="pfSize${s}" type="number" min="0" value="${stockForSize(p,s)}"></div>`).join("")}
+      </div>
+      <div class="check"><input id="pfNumber" type="checkbox" ${p.enableNumber?"checked":""}><label for="pfNumber">Enable player number</label></div>
+      <div class="check"><input id="pfPlayerName" type="checkbox" ${p.enablePlayerName?"checked":""}><label for="pfPlayerName">Enable player name</label></div>
+      <div class="field"><label>DISABLED NUMBERS (COMMA SEPARATED)</label><input id="pfDisabledNumbers" value="${(p.disabledNumbers||[]).join(",")}"></div>
+      <div class="check"><input id="pfActive" type="checkbox" ${p.active!==false?"checked":""}><label for="pfActive">Product active</label></div>
+      <div class="row" style="margin-top:18px">
+        <button class="btn outline" onclick="renderAdmin()">CANCEL</button>
+        <button class="btn" onclick="saveProduct('${esc(id||"")}')">SAVE PRODUCT</button>
+      </div>
+    </div>
+  `;
+
   openAdminModal(html);
 }
+
 function saveProduct(id){
-  const p={id:id||uid(),name:$("pfName").value.trim(),description:$("pfDescription").value.trim(),price:Number($("pfPrice").value)||0,oldPrice:Number($("pfOldPrice").value)||0,image:$("pfImage").value.trim(),promo:$("pfPromo").checked,enableSizes:$("pfSizes").checked,enableNumber:$("pfNumber").checked,enablePlayerName:$("pfPlayerName").checked,active:$("pfActive").checked,sizes:{},disabledNumbers:$("pfDisabledNumbers").value.split(",").map(x=>Number(x.trim())).filter(x=>Number.isInteger(x)&&x>0)};
+  const p={
+    id:id||uid(),
+    name:$("pfName").value.trim(),
+    description:$("pfDescription").value.trim(),
+    price:Number($("pfPrice").value)||0,
+    oldPrice:Number($("pfOldPrice").value)||0,
+    image:$("pfImage").value.trim(),
+    promo:$("pfPromo").checked,
+    enableSizes:$("pfSizes").checked,
+    enableNumber:$("pfNumber").checked,
+    enablePlayerName:$("pfPlayerName").checked,
+    active:$("pfActive").checked,
+    sizes:{},
+    disabledNumbers:$("pfDisabledNumbers").value.split(",").map(x=>Number(x.trim())).filter(x=>Number.isInteger(x)&&x>0)
+  };
+
   SIZES.forEach(s=>p.sizes[s]=Math.max(0,Number($("pfSize"+s).value)||0));
-  if(!p.name){notify("Product name required.");return}const i=state.products.findIndex(x=>x.id===id);if(i>=0)state.products[i]=p;else state.products.push(p);closeAdminModal();saveState().then(()=>{renderAdmin();notify("Product saved.")});
+
+  if(!p.name){
+    notify("Product name required.");
+    return;
+  }
+
+  const i=state.products.findIndex(x=>x.id===id);
+  if(i>=0)state.products[i]=p;
+  else state.products.push(p);
+
+  closeAdminModal();
+  saveState().then(()=>{
+    renderAdmin();
+    notify("Product saved.");
+  });
 }
-function deleteProduct(id){if(!confirm("Delete this product?"))return;state.products=state.products.filter(p=>p.id!==id);saveState().then(renderAdmin)}
-function renderOrdersAdmin(){return `<h3>Orders</h3>${state.orders.map(o=>`<div class="order-card"><div class="order-top"><strong>${esc(o.customer?.name||"Customer")}</strong><span class="badge badge-blue">${esc(o.status||"New")}</span></div><div class="order-details">${esc(o.customer?.phone||"")} · ${esc(o.customer?.address||"")}<br>${new Date(o.createdAt||Date.now()).toLocaleString()}</div><div class="order-items">${(o.items||[]).map(i=>`${esc(i.name)} × ${i.quantity} ${i.size||""}`).join("<br>")}<br><b>${money(o.total)}</b></div><div class="order-status-actions"><button class="status-wait" onclick="setOrderStatus('${esc(o.id)}','Processing')">PROCESS</button><button class="status-done" onclick="setOrderStatus('${esc(o.id)}','Completed')">DONE</button><button class="status-reject" onclick="setOrderStatus('${esc(o.id)}','Cancelled')">CANCEL</button></div></div>`).join("")||`<div class="empty">No orders.</div>`}`}
-async function setOrderStatus(id,status){const o=state.orders.find(x=>x.id===id);if(o)o.status=status;await saveState();renderAdmin()}
-function renderAnalysisAdmin(){return `<div class="heading"><h3>Player Analysis</h3><button class="btn small" onclick="playerForm()">+ ADD PLAYER</button></div>${state.players.map(p=>`<div class="player-admin-card"><img class="player-admin-photo" src="${esc(imageURL(p.photo))}"><div class="player-admin-info"><strong>${esc(p.name)}</strong><small>${esc(p.position||"")} · RATE ${calculateRate(p)}</small></div><button class="btn outline small" onclick="playerForm('${esc(p.id)}')">EDIT</button><button class="btn danger small" onclick="deletePlayer('${esc(p.id)}')">DELETE</button></div>`).join("")||`<div class="empty">No players yet.</div>`}`}
+
+function deleteProduct(id){
+  if(!confirm("Delete this product?"))return;
+  state.products=state.products.filter(p=>p.id!==id);
+  saveState().then(renderAdmin);
+}
+
+function renderOrdersAdmin(){
+  return `
+    <h3>Orders</h3>
+    ${state.orders.map(o=>`
+      <div class="order-card">
+        <div class="order-top">
+          <strong>${esc(o.customer?.name||"Customer")}</strong>
+          <span class="badge badge-blue">${esc(o.status||"New")}</span>
+        </div>
+        <div class="order-details">
+          ${esc(o.customer?.phone||"")} · ${esc(o.customer?.address||"")}<br>
+          ${new Date(o.createdAt||Date.now()).toLocaleString()}
+        </div>
+        <div class="order-items">
+          ${(o.items||[]).map(i=>`${esc(i.name)} × ${i.quantity} ${i.size||""}`).join("<br>")}
+          <br><b>${money(o.total)}</b>
+        </div>
+        <div class="order-status-actions">
+          <button class="status-wait" onclick="setOrderStatus('${esc(o.id)}','Processing')">PROCESS</button>
+          <button class="status-done" onclick="setOrderStatus('${esc(o.id)}','Completed')">DONE</button>
+          <button class="status-reject" onclick="setOrderStatus('${esc(o.id)}','Cancelled')">CANCEL</button>
+        </div>
+      </div>
+    `).join("")||`<div class="empty">No orders.</div>`}
+  `;
+}
+
+async function setOrderStatus(id,status){
+  const o=state.orders.find(x=>x.id===id);
+  if(o)o.status=status;
+  await saveState();
+  renderAdmin();
+}
+
+function renderAnalysisAdmin(){
+  return `
+    <div class="heading">
+      <h3>Player Analysis</h3>
+      <button class="btn small" onclick="playerForm()">+ ADD PLAYER</button>
+    </div>
+    ${state.players.map(p=>`
+      <div class="player-admin-card">
+        <img class="player-admin-photo" src="${esc(imageURL(p.photo))}">
+        <div class="player-admin-info">
+          <strong>${esc(p.name)}</strong>
+          <small>${esc(p.position||"")} · RATE ${calculateRate(p)}</small>
+        </div>
+        <button class="btn outline small" onclick="playerForm('${esc(p.id)}')">EDIT</button>
+        <button class="btn danger small" onclick="deletePlayer('${esc(p.id)}')">DELETE</button>
+      </div>
+    `).join("")||`<div class="empty">No players yet.</div>`}
+  `;
+}
+
 function playerForm(id){
-  const p=normalizePlayer(state.players.find(x=>x.id===id)||{name:"",position:"CM",age:"",photo:"",status:"Active",attendance:"",notes:"",stats:{},traits:[],weaknesses:[],trend:"stable"});
+  const p=normalizePlayer(state.players.find(x=>x.id===id)||{
+    name:"",position:"CM",age:"",photo:"",status:"Active",
+    attendance:"",notes:"",stats:{},traits:[],weaknesses:[],trend:"stable"
+  });
+
   const keeper=isGoalkeeper(p.position);
-  const stats=keeper?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]:["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
-  const statHTML=stats.map((s,i)=>`<div class="field"><label>${s.toUpperCase()}</label><input id="ps${i}" type="number" min="0" max="100" value="${Number(p.stats[s])||0}"></div>`).join("");
-  const traitsHTML=PLAYER_TRAITS.map((s,i)=>`<label class="check"><input type="checkbox" id="pt${i}" ${p.traits.includes(s)?"checked":""}>${s}</label>`).join("");
-  const weakHTML=PLAYER_WEAKNESSES.map((s,i)=>`<label class="check"><input type="checkbox" id="pw${i}" ${p.weaknesses.includes(s)?"checked":""}>${s}</label>`).join("");
-  openAdminModal(`<div class="modal" style="width:min(700px,100%)"><h2>${id?"Edit":"Add"} player</h2><div class="field"><label>PLAYER NAME</label><input id="playerName" value="${esc(p.name)}"></div><div class="row"><div class="field"><label>POSITION</label><select id="playerPosition" onchange="refreshPlayerStats()">${["GK","CB","LB","RB","CDM","CM","CAM","LM","RM","LW","RW","ST","CF"].map(x=>`<option ${p.position===x?"selected":""}>${x}</option>`).join("")}</select></div><div class="field"><label>AGE</label><input id="playerAge" type="number" value="${esc(p.age)}"></div></div><div class="field"><label>PHOTO URL</label><input id="playerPhoto" value="${esc(p.photo)}"></div><div class="field"><label>STATUS</label><select id="playerStatus"><option ${p.status==="Active"?"selected":""}>Active</option><option ${p.status==="Injured"?"selected":""}>Injured</option><option ${p.status==="Absent"?"selected":""}>Absent</option></select></div><div class="section-mini-title">PLAYER PERFORMANCE RATINGS</div><div id="playerStatsFields">${statHTML}</div><div class="section-mini-title">PLAYER TRAITS</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${traitsHTML}</div><div class="section-mini-title">PERFORMANCE TREND</div><div class="field"><select id="playerTrend"><option value="up" ${p.trend==="up"?"selected":""}>↑ Improving</option><option value="down" ${p.trend==="down"?"selected":""}>↓ Declining</option><option value="stable" ${p.trend==="stable"?"selected":""}>— Stable</option></select></div><div class="section-mini-title">AREAS TO IMPROVE / DISCIPLINE</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${weakHTML}</div><div class="field"><label>ADDITIONAL NOTES</label><textarea id="playerNotes">${esc(p.notes)}</textarea></div><div class="row"><button class="btn outline" onclick="renderAdmin()">CANCEL</button><button class="btn" onclick="savePlayer('${esc(id||"")}')">SAVE PLAYER</button></div></div>`);
+
+  const stats=keeper
+    ?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]
+    :["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
+
+  const statHTML=stats.map((s,i)=>`
+    <div class="field">
+      <label>${s.toUpperCase()}</label>
+      <input id="ps${i}" type="number" min="0" max="100" value="${Number(p.stats[s])||0}">
+    </div>
+  `).join("");
+
+  const traitsHTML=PLAYER_TRAITS.map((s,i)=>`
+    <label class="check"><input type="checkbox" id="pt${i}" ${p.traits.includes(s)?"checked":""}>${s}</label>
+  `).join("");
+
+  const weakHTML=PLAYER_WEAKNESSES.map((s,i)=>`
+    <label class="check"><input type="checkbox" id="pw${i}" ${p.weaknesses.includes(s)?"checked":""}>${s}</label>
+  `).join("");
+
+  openAdminModal(`
+    <div class="modal" style="width:min(700px,100%)">
+      <h2>${id?"Edit":"Add"} player</h2>
+      <div class="field"><label>PLAYER NAME</label><input id="playerName" value="${esc(p.name)}"></div>
+      <div class="row">
+        <div class="field">
+          <label>POSITION</label>
+          <select id="playerPosition" onchange="refreshPlayerStats()">
+            ${["GK","CB","LB","RB","CDM","CM","CAM","LM","RM","LW","RW","ST","CF"].map(x=>`<option ${p.position===x?"selected":""}>${x}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field"><label>AGE</label><input id="playerAge" type="number" value="${esc(p.age)}"></div>
+      </div>
+      <div class="field"><label>PHOTO URL</label><input id="playerPhoto" value="${esc(p.photo)}"></div>
+      <div class="field">
+        <label>STATUS</label>
+        <select id="playerStatus">
+          <option ${p.status==="Active"?"selected":""}>Active</option>
+          <option ${p.status==="Injured"?"selected":""}>Injured</option>
+          <option ${p.status==="Absent"?"selected":""}>Absent</option>
+        </select>
+      </div>
+      <div class="section-mini-title">PLAYER PERFORMANCE RATINGS</div>
+      <div id="playerStatsFields">${statHTML}</div>
+      <div class="section-mini-title">PLAYER TRAITS</div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${traitsHTML}</div>
+      <div class="section-mini-title">PERFORMANCE TREND</div>
+      <div class="field">
+        <select id="playerTrend">
+          <option value="up" ${p.trend==="up"?"selected":""}>↑ Improving</option>
+          <option value="down" ${p.trend==="down"?"selected":""}>↓ Declining</option>
+          <option value="stable" ${p.trend==="stable"?"selected":""}>— Stable</option>
+        </select>
+      </div>
+      <div class="section-mini-title">AREAS TO IMPROVE / DISCIPLINE</div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${weakHTML}</div>
+      <div class="field"><label>ADDITIONAL NOTES</label><textarea id="playerNotes">${esc(p.notes)}</textarea></div>
+      <div class="row">
+        <button class="btn outline" onclick="renderAdmin()">CANCEL</button>
+        <button class="btn" onclick="savePlayer('${esc(id||"")}')">SAVE PLAYER</button>
+      </div>
+    </div>
+  `);
 }
+
 function refreshPlayerStats(){
-  const pos=$("playerPosition").value,keeper=isGoalkeeper(pos),names=keeper?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]:["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
-  $("playerStatsFields").innerHTML=names.map((s,i)=>`<div class="field"><label>${s.toUpperCase()}</label><input id="ps${i}" type="number" min="0" max="100" value="0"></div>`).join("");
+  const pos=$("playerPosition").value;
+  const keeper=isGoalkeeper(pos);
+
+  const names=keeper
+    ?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]
+    :["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
+
+  $("playerStatsFields").innerHTML=names.map((s,i)=>`
+    <div class="field">
+      <label>${s.toUpperCase()}</label>
+      <input id="ps${i}" type="number" min="0" max="100" value="0">
+    </div>
+  `).join("");
 }
+
 function savePlayer(id){
-  const pos=$("playerPosition").value,keeper=isGoalkeeper(pos),names=keeper?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]:["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
-  const stats={};names.forEach((s,i)=>stats[s]=clampStat($("ps"+i).value));
-  const traits=PLAYER_TRAITS.filter((s,i)=>$("pt"+i)?.checked),weaknesses=PLAYER_WEAKNESSES.filter((s,i)=>$("pw"+i)?.checked);
-  const p={id:id||uid(),name:$("playerName").value.trim(),position:pos,age:$("playerAge").value,photo:$("playerPhoto").value.trim(),status:$("playerStatus").value,stats,traits,weaknesses,trend:$("playerTrend").value,notes:$("playerNotes").value};
-  if(!p.name){notify("Player name required.");return}const i=state.players.findIndex(x=>x.id===id);if(i>=0)state.players[i]=p;else state.players.push(p);
-  closeAdminModal();saveState().then(()=>{renderAdmin();notify("Player saved.")});
+  const pos=$("playerPosition").value;
+  const keeper=isGoalkeeper(pos);
+
+  const names=keeper
+    ?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]
+    :["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
+
+  const stats={};
+  names.forEach((s,i)=>stats[s]=clampStat($("ps"+i).value));
+
+  const traits=PLAYER_TRAITS.filter((s,i)=>$("pt"+i)?.checked);
+  const weaknesses=PLAYER_WEAKNESSES.filter((s,i)=>$("pw"+i)?.checked);
+
+  const p={
+    id:id||uid(),
+    name:$("playerName").value.trim(),
+    position:pos,
+    age:$("playerAge").value,
+    photo:$("playerPhoto").value.trim(),
+    status:$("playerStatus").value,
+    stats,
+    traits,
+    weaknesses,
+    trend:$("playerTrend").value,
+    notes:$("playerNotes").value
+  };
+
+  if(!p.name){
+    notify("Player name required.");
+    return;
+  }
+
+  const i=state.players.findIndex(x=>x.id===id);
+  if(i>=0)state.players[i]=p;
+  else state.players.push(p);
+
+  closeAdminModal();
+
+  saveState().then(()=>{
+    renderAdmin();
+    notify("Player saved.");
+  });
 }
-function clampStat(v){return Math.max(0,Math.min(100,Number(v)||0))}
-function deletePlayer(id){if(!confirm("Delete this player?"))return;state.players=state.players.filter(p=>p.id!==id);saveState().then(renderAdmin)}
-function isGoalkeeper(position){return /^(GK|GOALKEEPER)$/i.test(String(position||"").trim())||String(position||"").includes("حارس")}
+
+function clampStat(v){
+  return Math.max(0,Math.min(100,Number(v)||0));
+}
+
+function deletePlayer(id){
+  if(!confirm("Delete this player?"))return;
+  state.players=state.players.filter(p=>p.id!==id);
+  saveState().then(renderAdmin);
+}
+
+function isGoalkeeper(position){
+  return /^(GK|GOALKEEPER)$/i.test(String(position||"").trim())||String(position||"").includes("حارس");
+}
+
 function positionGroup(position){
   const p=String(position||"").toUpperCase();
+
   if(isGoalkeeper(p))return "GK";
+
   if(["CB","LB","RB","LCB","RCB","LWB","RWB","DF","DEF"].includes(p)||p.includes("DEF"))return "DEF";
+
   if(["ST","CF","LW","RW","LF","RF","ATT"].includes(p)||p.includes("ATT"))return "ATT";
+
   return "MID";
 }
+
 function calculateRate(player){
-  const s=player.stats||{},pos=positionGroup(player.position);let weights={},names=[];
-  if(pos==="GK"){names=["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"];weights=[2.5,2.5,2,2,1,1]}
-  else if(pos==="DEF"){names=["الدفاع","القوة البدنية","التحمل","السرعة","الذكاء","التمرير","التسديد","المراوغة"];weights=[2.5,2,1.7,1.5,1.3,1,0.5,0.5]}
-  else if(pos==="ATT"){names=["التسديد","السرعة","المراوغة","التمرير","القوة البدنية","التحمل","الذكاء","الدفاع"];weights=[2.5,2,2,1.2,1.2,1,1,0.4]}
-  else{names=["التمرير","التسديد","المراوغة","الذكاء","التحمل","السرعة","الدفاع","القوة البدنية"];weights=[2.5,1.5,1.5,1.5,1.2,1.2,0.8,0.8]}
-  let total=0,weightTotal=0;names.forEach((n,i)=>{total+=(Number(s[n])||0)*weights[i];weightTotal+=weights[i]});
+  const s=player.stats||{};
+  const pos=positionGroup(player.position);
+
+  let weights={},names=[];
+
+  if(pos==="GK"){
+    names=["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"];
+    weights=[2.5,2.5,2,2,1,1];
+  }else if(pos==="DEF"){
+    names=["الدفاع","القوة البدنية","التحمل","السرعة","الذكاء","التمرير","التسديد","المراوغة"];
+    weights=[2.5,2,1.7,1.5,1.3,1,0.5,0.5];
+  }else if(pos==="ATT"){
+    names=["التسديد","السرعة","المراوغة","التمرير","القوة البدنية","التحمل","الذكاء","الدفاع"];
+    weights=[2.5,2,2,1.2,1.2,1,1,0.4];
+  }else{
+    names=["التمرير","التسديد","المراوغة","الذكاء","التحمل","السرعة","الدفاع","القوة البدنية"];
+    weights=[2.5,1.5,1.5,1.5,1.2,1.2,0.8,0.8];
+  }
+
+  let total=0,weightTotal=0;
+
+  names.forEach((n,i)=>{
+    total+=(Number(s[n])||0)*weights[i];
+    weightTotal+=weights[i];
+  });
+
   return weightTotal?Math.round(total/weightTotal):0;
 }
-function trendHTML(p){const t=p.trend||"stable";return t==="up"?`<span class="trend-up trend-mark" title="Improving">↑</span>`:t==="down"?`<span class="trend-down trend-mark" title="Declining">↓</span>`:`<span class="trend-stable trend-mark" title="Stable">—</span>`}
+
+function trendHTML(p){
+  const t=p.trend||"stable";
+
+  return t==="up"
+    ?`<span class="trend-up trend-mark" title="Improving">↑</span>`
+    :t==="down"
+      ?`<span class="trend-down trend-mark" title="Declining">↓</span>`
+      :`<span class="trend-stable trend-mark" title="Stable">—</span>`;
+}
+
 function renderPlayers(){
-  $("playersGrid").innerHTML=state.players.map(p=>`<article class="player-card" onclick="openPlayerDetails('${esc(p.id)}')"><img class="player-photo" src="${esc(imageURL(p.photo))}" alt=""><div class="player-info"><div class="player-name">${esc(p.name)} <span style="float:right">${trendHTML(p)}</span></div><div class="player-age">${esc(p.position)} · ${esc(p.age||"")} years</div><div class="rate-box"><span class="rate-number">${calculateRate(p)}</span><span class="rate-label">/ 100<br>PLAYER RATE</span></div><div class="trait-list">${(p.traits||[]).slice(0,3).map(t=>`<span class="trait-chip">${esc(t)}</span>`).join("")}</div><div class="attendance"><span class="attendance-dot ${p.status==="Active"?"dot-green":p.status==="Injured"?"dot-orange":"dot-red"}"></span>${esc(p.status||"Active")}</div></div></article>`).join("")||`<div class="empty">No player profiles available.</div>`;
+  $("playersGrid").innerHTML=state.players.map(p=>`
+    <article class="player-card" onclick="openPlayerDetails('${esc(p.id)}')">
+      <img class="player-photo" src="${esc(imageURL(p.photo))}" alt="">
+      <div class="player-info">
+        <div class="player-name">${esc(p.name)} <span style="float:right">${trendHTML(p)}</span></div>
+        <div class="player-age">${esc(p.position)} · ${esc(p.age||"")} years</div>
+        <div class="rate-box">
+          <span class="rate-number">${calculateRate(p)}</span>
+          <span class="rate-label">/ 100<br>PLAYER RATE</span>
+        </div>
+        <div class="trait-list">
+          ${(p.traits||[]).slice(0,3).map(t=>`<span class="trait-chip">${esc(t)}</span>`).join("")}
+        </div>
+        <div class="attendance">
+          <span class="attendance-dot ${p.status==="Active"?"dot-green":p.status==="Injured"?"dot-orange":"dot-red"}"></span>
+          ${esc(p.status||"Active")}
+        </div>
+      </div>
+    </article>
+  `).join("")||`<div class="empty">No player profiles available.</div>`;
 }
+
 function openPlayerDetails(id){
-  const p=state.players.find(x=>x.id===id);if(!p)return;const keeper=isGoalkeeper(p.position),stats=p.stats||{};
-  const labels=keeper?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]:["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
-  $("playerDetailContent").innerHTML=`<div class="analysis-detail"><div class="profile-card"><img class="profile-photo" src="${esc(imageURL(p.photo))}" alt=""><div class="profile-name">${esc(p.name)}</div><div class="profile-category">${esc(p.position)} · ${esc(p.age||"")} years</div><div class="profile-status">${trendHTML(p)} ${p.trend==="up"?"IMPROVING":p.trend==="down"?"DECLINING":"STABLE"}</div><div class="rate-box"><span class="rate-number">${calculateRate(p)}</span><span class="rate-label">/ 100<br>POSITION RATE</span></div><div class="profile-data"><div class="data-row"><span>Status</span><span>${esc(p.status||"Active")}</span></div><div class="data-row"><span>Position</span><span>${esc(p.position)}</span></div></div><button class="btn outline small" style="margin-top:15px" onclick="closePlayerDetails()">CLOSE</button></div><div class="radar-card"><h3>${keeper?"GOALKEEPER ATTRIBUTES":"PLAYER PERFORMANCE"}</h3><div class="radar-wrap"><canvas id="playerRadar"></canvas></div><div class="section-mini-title">PLAYER TRAITS</div><div class="trait-list">${(p.traits||[]).map(t=>`<span class="trait-chip">${esc(t)}</span>`).join("")||`<span class="muted">No traits added.</span>`}</div><div class="section-mini-title">AREAS TO IMPROVE</div><div class="weakness-list">${(p.weaknesses||[]).map(t=>`<span class="weakness-chip">${esc(t)}</span>`).join("")||`<span class="muted">No notes.</span>`}</div>${p.notes?`<div class="notes">${esc(p.notes)}</div>`:""}</div></div>`;
-  $("playerDetailOverlay").classList.remove("hidden");drawRadar(labels,stats);
+  const p=state.players.find(x=>x.id===id);
+  if(!p)return;
+
+  const keeper=isGoalkeeper(p.position);
+  const stats=p.stats||{};
+
+  const labels=keeper
+    ?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]
+    :["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
+
+  $("playerDetailContent").innerHTML=`
+    <div class="analysis-detail">
+      <div class="profile-card">
+        <img class="profile-photo" src="${esc(imageURL(p.photo))}" alt="">
+        <div class="profile-name">${esc(p.name)}</div>
+        <div class="profile-category">${esc(p.position)} · ${esc(p.age||"")} years</div>
+        <div class="profile-status">${trendHTML(p)} ${p.trend==="up"?"IMPROVING":p.trend==="down"?"DECLINING":"STABLE"}</div>
+        <div class="rate-box">
+          <span class="rate-number">${calculateRate(p)}</span>
+          <span class="rate-label">/ 100<br>POSITION RATE</span>
+        </div>
+        <div class="profile-data">
+          <div class="data-row"><span>Status</span><span>${esc(p.status||"Active")}</span></div>
+          <div class="data-row"><span>Position</span><span>${esc(p.position)}</span></div>
+        </div>
+        <button class="btn outline small" style="margin-top:15px" onclick="closePlayerDetails()">CLOSE</button>
+      </div>
+
+      <div class="radar-card">
+        <h3>${keeper?"GOALKEEPER ATTRIBUTES":"PLAYER PERFORMANCE"}</h3>
+        <div class="radar-wrap"><canvas id="playerRadar"></canvas></div>
+        <div class="section-mini-title">PLAYER TRAITS</div>
+        <div class="trait-list">
+          ${(p.traits||[]).map(t=>`<span class="trait-chip">${esc(t)}</span>`).join("")||`<span class="muted">No traits added.</span>`}
+        </div>
+        <div class="section-mini-title">AREAS TO IMPROVE</div>
+        <div class="weakness-list">
+          ${(p.weaknesses||[]).map(t=>`<span class="weakness-chip">${esc(t)}</span>`).join("")||`<span class="muted">No notes.</span>`}
+        </div>
+        ${p.notes?`<div class="notes">${esc(p.notes)}</div>`:""}
+      </div>
+    </div>
+  `;
+
+  $("playerDetailOverlay").classList.remove("hidden");
+  drawRadar(labels,stats);
 }
-function closePlayerDetails(){$("playerDetailOverlay").classList.add("hidden")}
+
+function closePlayerDetails(){
+  $("playerDetailOverlay").classList.add("hidden");
+}
+
 function drawRadar(labels,stats){
-  const canvas=$("playerRadar");if(!canvas)return;const ctx=canvas.getContext("2d"),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
-  canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.scale(dpr,dpr);
-  const w=rect.width,h=rect.height,cx=w/2,cy=h/2,r=Math.min(w,h)*.31,n=labels.length;
-  ctx.strokeStyle="#344354";ctx.fillStyle="#8795a6";ctx.font="10px Arial";ctx.textAlign="center";
-  for(let ring=1;ring<=4;ring++){ctx.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,x=cx+Math.cos(a)*r*ring/4,y=cy+Math.sin(a)*r*ring/4;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.stroke()}
-  for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.stroke();ctx.fillText(labels[i],cx+Math.cos(a)*(r+24),cy+Math.sin(a)*(r+24))}
-  ctx.beginPath();labels.forEach((label,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,v=clampStat(stats[label])/100,x=cx+Math.cos(a)*r*v,y=cy+Math.sin(a)*r*v;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle="rgba(22,119,255,.22)";ctx.strokeStyle="#4ba3ff";ctx.lineWidth=2;ctx.fill();ctx.stroke();
-  labels.forEach((label,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,v=clampStat(stats[label])/100;ctx.beginPath();ctx.arc(cx+Math.cos(a)*r*v,cy+Math.sin(a)*r*v,3,0,Math.PI*2);ctx.fillStyle="#4ba3ff";ctx.fill()});
+  const canvas=$("playerRadar");
+  if(!canvas)return;
+
+  const ctx=canvas.getContext("2d");
+  const rect=canvas.getBoundingClientRect();
+  const dpr=window.devicePixelRatio||1;
+
+  canvas.width=rect.width*dpr;
+  canvas.height=rect.height*dpr;
+  ctx.scale(dpr,dpr);
+
+  const w=rect.width,h=rect.height,cx=w/2,cy=h/2;
+  const r=Math.min(w,h)*.31,n=labels.length;
+
+  ctx.strokeStyle="#344354";
+  ctx.fillStyle="#8795a6";
+  ctx.font="10px Arial";
+  ctx.textAlign="center";
+
+  for(let ring=1;ring<=4;ring++){
+    ctx.beginPath();
+
+    for(let i=0;i<n;i++){
+      const a=-Math.PI/2+i*2*Math.PI/n;
+      const x=cx+Math.cos(a)*r*ring/4;
+      const y=cy+Math.sin(a)*r*ring/4;
+
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    }
+
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+i*2*Math.PI/n;
+
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
+    ctx.stroke();
+
+    ctx.fillText(labels[i],cx+Math.cos(a)*(r+24),cy+Math.sin(a)*(r+24));
+  }
+
+  ctx.beginPath();
+
+  labels.forEach((label,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/n;
+    const v=clampStat(stats[label])/100;
+    const x=cx+Math.cos(a)*r*v;
+    const y=cy+Math.sin(a)*r*v;
+
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+  });
+
+  ctx.closePath();
+  ctx.fillStyle="rgba(22,119,255,.22)";
+  ctx.strokeStyle="#4ba3ff";
+  ctx.lineWidth=2;
+  ctx.fill();
+  ctx.stroke();
+
+  labels.forEach((label,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/n;
+    const v=clampStat(stats[label])/100;
+
+    ctx.beginPath();
+    ctx.arc(cx+Math.cos(a)*r*v,cy+Math.sin(a)*r*v,3,0,Math.PI*2);
+    ctx.fillStyle="#4ba3ff";
+    ctx.fill();
+  });
 }
 
 /* MATCH MANAGEMENT */
+
 function renderUpcomingMatches(){
-  const el=$("upcomingMatches");if(!el)return;
-  const matches=state.matches.filter(m=>m.date&&new Date(m.date+"T23:59:59")>=new Date()).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
-  el.innerHTML=matches.length?`<div class="section-mini-title">UPCOMING MATCHES</div>${matches.map(m=>matchCardHTML(m,false)).join("")}`:"";
+  const el=$("upcomingMatches");
+  if(!el)return;
+
+  const matches=state.matches
+    .filter(m=>m.date&&new Date(m.date+"T23:59:59")>=new Date())
+    .sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+
+  el.innerHTML=matches.length
+    ?`<div class="section-mini-title">UPCOMING MATCHES</div>${matches.map(m=>matchCardHTML(m,false)).join("")}`
+    :"";
 }
+
 function matchCardHTML(m,admin){
   const roster=(m.players||[]).map(id=>state.players.find(p=>p.id===id)).filter(Boolean);
   const captain=state.players.find(p=>p.id===m.captain);
-  return `<article class="match-card"><div class="match-card-top"><div><div class="eyebrow">${esc(m.type||"Friendly")} MATCH</div><div class="match-opponent">AZMOUR vs ${esc(m.opponent||"Opponent")}</div><div class="muted" style="font-size:10px;margin-top:5px">${esc(m.date||"")} · ${esc(m.kickoff||"")}</div></div>${admin?`<div class="admin-product-actions"><button class="btn outline small" onclick="matchForm('${esc(m.id)}')">EDIT</button><button class="btn danger small" onclick="deleteMatch('${esc(m.id)}')">DELETE</button></div>`:`<span class="badge badge-blue">${esc(m.type||"Friendly")}</span>`}</div><div class="match-meta"><div><small>GATHERING</small><strong>${esc(m.gathering||"—")}</strong></div><div><small>DEPARTURE</small><strong>${esc(m.departure||"—")}</strong></div><div><small>TRANSPORT</small><strong>${money(m.transport||0)}</strong></div><div><small>PARTICIPATION</small><strong>${money(m.fee||0)}</strong></div><div><small>CAPTAIN</small><strong>${esc(captain?.name||"—")}</strong></div><div><small>PLAYERS CALLED</small><strong>${roster.length}</strong></div></div>${m.photo?`<img class="match-photo" src="${esc(imageURL(m.photo))}" alt="Match image">`:""}<div class="section-mini-title">CALLED-UP PLAYERS</div><div class="match-roster">${roster.map(p=>`<button class="roster-player" onclick="openPlayerDetails('${esc(p.id)}')">${esc(p.name)}</button>`).join("")||`<span class="muted">No players selected.</span>`}</div>${m.notes?`<div class="notes">${esc(m.notes)}</div>`:""}</article>`;
+
+  return `
+    <article class="match-card">
+      <div class="match-card-top">
+        <div>
+          <div class="eyebrow">${esc(m.type||"Friendly")} MATCH</div>
+          <div class="match-opponent">AZMOUR vs ${esc(m.opponent||"Opponent")}</div>
+          <div class="muted" style="font-size:10px;margin-top:5px">${esc(m.date||"")} · ${esc(m.kickoff||"")}</div>
+        </div>
+        ${admin?`
+          <div class="admin-product-actions">
+            <button class="btn outline small" onclick="matchForm('${esc(m.id)}')">EDIT</button>
+            <button class="btn danger small" onclick="deleteMatch('${esc(m.id)}')">DELETE</button>
+          </div>
+        `:`<span class="badge badge-blue">${esc(m.type||"Friendly")}</span>`}
+      </div>
+
+      <div class="match-meta">
+        <div><small>GATHERING</small><strong>${esc(m.gathering||"—")}</strong></div>
+        <div><small>DEPARTURE</small><strong>${esc(m.departure||"—")}</strong></div>
+        <div><small>TRANSPORT</small><strong>${money(m.transport||0)}</strong></div>
+        <div><small>PARTICIPATION</small><strong>${money(m.fee||0)}</strong></div>
+        <div><small>CAPTAIN</small><strong>${esc(captain?.name||"—")}</strong></div>
+        <div><small>PLAYERS CALLED</small><strong>${roster.length}</strong></div>
+      </div>
+
+      ${m.photo?`<img class="match-photo" src="${esc(imageURL(m.photo))}" alt="Match image">`:""}
+
+      <div class="section-mini-title">CALLED-UP PLAYERS</div>
+      <div class="match-roster">
+        ${roster.map(p=>`<button class="roster-player" onclick="openPlayerDetails('${esc(p.id)}')">${esc(p.name)}</button>`).join("")||`<span class="muted">No players selected.</span>`}
+      </div>
+
+      ${m.notes?`<div class="notes">${esc(m.notes)}</div>`:""}
+    </article>
+  `;
 }
-function renderMatchesAdmin(){return `<div class="heading"><h3>MATCH SCHEDULE</h3><button class="btn small" onclick="matchForm()">+ ADD MATCH</button></div>${state.matches.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(m=>matchCardHTML(m,true)).join("")||`<div class="empty">No matches added.</div>`}`}
+
+function renderMatchesAdmin(){
+  return `
+    <div class="heading">
+      <h3>MATCH SCHEDULE</h3>
+      <button class="btn small" onclick="matchForm()">+ ADD MATCH</button>
+    </div>
+    ${state.matches.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(m=>matchCardHTML(m,true)).join("")||`<div class="empty">No matches added.</div>`}
+  `;
+}
+
 function matchForm(id){
-  const m=state.matches.find(x=>x.id===id)||{opponent:"",date:"",type:"ودية",kickoff:"",gathering:"",departure:"",transport:0,fee:0,captain:"",players:[],notes:"",photo:""};
-  const players=state.players.map(p=>`<label class="check" style="padding:8px;border:1px solid #273544;border-radius:9px"><input type="checkbox" class="match-player-check" value="${esc(p.id)}" ${(m.players||[]).includes(p.id)?"checked":""}>${esc(p.name)} · ${esc(p.position)}</label>`).join("");
-  openAdminModal(`<div class="modal" style="width:min(700px,100%)"><h2>${id?"Edit":"Create"} match</h2><div class="field"><label>OPPONENT</label><input id="mfOpponent" value="${esc(m.opponent)}" placeholder="Opponent team"></div><div class="row"><div class="field"><label>DATE</label><input id="mfDate" type="date" value="${esc(m.date)}"></div><div class="field"><label>MATCH TYPE</label><select id="mfType"><option ${m.type==="ودية"?"selected":""}>ودية</option><option ${m.type==="رسمية"?"selected":""}>رسمية</option></select></div></div><div class="field"><label>KICKOFF TIME</label><input id="mfKickoff" type="time" value="${esc(m.kickoff)}"></div><div class="row"><div class="field"><label>GATHERING TIME</label><input id="mfGathering" type="time" value="${esc(m.gathering)}"></div><div class="field"><label>DEPARTURE TIME</label><input id="mfDeparture" type="time" value="${esc(m.departure)}"></div></div><div class="row"><div class="field"><label>TRANSPORT COST (DT)</label><input id="mfTransport" type="number" min="0" step=".5" value="${Number(m.transport)||0}"></div><div class="field"><label>PARTICIPATION FEE (DT)</label><input id="mfFee" type="number" min="0" step=".5" value="${Number(m.fee)||0}"></div></div><div class="field"><label>CAPTAIN</label><select id="mfCaptain"><option value="">Choose captain</option>${state.players.map(p=>`<option value="${esc(p.id)}" ${m.captain===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select></div><div class="section-mini-title">CALLED-UP PLAYERS — PLAYER ANALYSIS</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${players||"Add players in Player Analysis first."}</div><div class="field"><label>MATCH IMAGE URL (OPTIONAL)</label><input id="mfPhoto" value="${esc(m.photo)}" placeholder="https://..."></div><div class="field"><label>DETAILS / NOTES</label><textarea id="mfNotes">${esc(m.notes)}</textarea></div><div class="row"><button class="btn outline" onclick="renderAdmin()">CANCEL</button><button class="btn" onclick="saveMatch('${esc(id||"")}')">SAVE MATCH</button></div></div>`);
+  const m=state.matches.find(x=>x.id===id)||{
+    opponent:"",date:"",type:"ودية",kickoff:"",gathering:"",
+    departure:"",transport:0,fee:0,captain:"",players:[],
+    notes:"",photo:""
+  };
+
+  const players=state.players.map(p=>`
+    <label class="check" style="padding:8px;border:1px solid #273544;border-radius:9px">
+      <input type="checkbox" class="match-player-check" value="${esc(p.id)}" ${(m.players||[]).includes(p.id)?"checked":""}>
+      ${esc(p.name)} · ${esc(p.position)}
+    </label>
+  `).join("");
+
+  openAdminModal(`
+    <div class="modal" style="width:min(700px,100%)">
+      <h2>${id?"Edit":"Create"} match</h2>
+      <div class="field"><label>OPPONENT</label><input id="mfOpponent" value="${esc(m.opponent)}" placeholder="Opponent team"></div>
+      <div class="row">
+        <div class="field"><label>DATE</label><input id="mfDate" type="date" value="${esc(m.date)}"></div>
+        <div class="field">
+          <label>MATCH TYPE</label>
+          <select id="mfType">
+            <option ${m.type==="ودية"?"selected":""}>ودية</option>
+            <option ${m.type==="رسمية"?"selected":""}>رسمية</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>KICKOFF TIME</label><input id="mfKickoff" type="time" value="${esc(m.kickoff)}"></div>
+      <div class="row">
+        <div class="field"><label>GATHERING TIME</label><input id="mfGathering" type="time" value="${esc(m.gathering)}"></div>
+        <div class="field"><label>DEPARTURE TIME</label><input id="mfDeparture" type="time" value="${esc(m.departure)}"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>TRANSPORT COST (DT)</label><input id="mfTransport" type="number" min="0" step=".5" value="${Number(m.transport)||0}"></div>
+        <div class="field"><label>PARTICIPATION FEE (DT)</label><input id="mfFee" type="number" min="0" step=".5" value="${Number(m.fee)||0}"></div>
+      </div>
+      <div class="field">
+        <label>CAPTAIN</label>
+        <select id="mfCaptain">
+          <option value="">Choose captain</option>
+          ${state.players.map(p=>`<option value="${esc(p.id)}" ${m.captain===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="section-mini-title">CALLED-UP PLAYERS — PLAYER ANALYSIS</div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${players||"Add players in Player Analysis first."}</div>
+      <div class="field"><label>MATCH IMAGE URL (OPTIONAL)</label><input id="mfPhoto" value="${esc(m.photo)}" placeholder="https://..."></div>
+      <div class="field"><label>DETAILS / NOTES</label><textarea id="mfNotes">${esc(m.notes)}</textarea></div>
+      <div class="row">
+        <button class="btn outline" onclick="renderAdmin()">CANCEL</button>
+        <button class="btn" onclick="saveMatch('${esc(id||"")}')">SAVE MATCH</button>
+      </div>
+    </div>
+  `);
 }
+
 function saveMatch(id){
   const players=[...document.querySelectorAll(".match-player-check:checked")].map(x=>x.value);
-  const m={id:id||uid(),opponent:$("mfOpponent").value.trim(),date:$("mfDate").value,type:$("mfType").value,kickoff:$("mfKickoff").value,gathering:$("mfGathering").value,departure:$("mfDeparture").value,transport:Math.max(0,Number($("mfTransport").value)||0),fee:Math.max(0,Number($("mfFee").value)||0),captain:$("mfCaptain").value,players,photo:$("mfPhoto").value.trim(),notes:$("mfNotes").value.trim()};
-  if(!m.opponent||!m.date){notify("Opponent and date are required.");return}
-  const i=state.matches.findIndex(x=>x.id===id);if(i>=0)state.matches[i]=m;else state.matches.push(m);
-  closeAdminModal();saveState().then(()=>{renderAdmin();notify("Match saved.")});
+
+  const m={
+    id:id||uid(),
+    opponent:$("mfOpponent").value.trim(),
+    date:$("mfDate").value,
+    type:$("mfType").value,
+    kickoff:$("mfKickoff").value,
+    gathering:$("mfGathering").value,
+    departure:$("mfDeparture").value,
+    transport:Math.max(0,Number($("mfTransport").value)||0),
+    fee:Math.max(0,Number($("mfFee").value)||0),
+    captain:$("mfCaptain").value,
+    players,
+    photo:$("mfPhoto").value.trim(),
+    notes:$("mfNotes").value.trim()
+  };
+
+  if(!m.opponent||!m.date){
+    notify("Opponent and date are required.");
+    return;
+  }
+
+  const i=state.matches.findIndex(x=>x.id===id);
+  if(i>=0)state.matches[i]=m;
+  else state.matches.push(m);
+
+  closeAdminModal();
+
+  saveState().then(()=>{
+    renderAdmin();
+    notify("Match saved.");
+  });
 }
-function deleteMatch(id){if(!confirm("Delete this match?"))return;state.matches=state.matches.filter(m=>m.id!==id);saveState().then(renderAdmin)}
+
+function deleteMatch(id){
+  if(!confirm("Delete this match?"))return;
+  state.matches=state.matches.filter(m=>m.id!==id);
+  saveState().then(renderAdmin);
+}
+
+/* TRAINING SCHEDULE MANAGEMENT */
+
+const TRAINING_DAYS=[
+  "Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"
+];
+
+const AGE_CATEGORIES=[
+  "2009","2010","2011","2012","2013",
+  "2014","2015","2016","2017","2018"
+];
+
+function renderTrainingSchedule(){
+  const el=$("trainingSchedule");
+  if(!el)return;
+
+  const sessions=(state.trainingSessions||[]).slice().sort((a,b)=>{
+    const dayOrder=TRAINING_DAYS.indexOf(a.day)-TRAINING_DAYS.indexOf(b.day);
+    return dayOrder||String(a.startTime||"").localeCompare(String(b.startTime||""));
+  });
+
+  el.innerHTML=sessions.length?sessions.map(s=>`
+    <article class="training-card">
+      <div class="training-category">AZMOUR FOOTBALL ACADEMY</div>
+      <h3>U${esc(s.category)}</h3>
+      <div class="training-info">
+        <span>TRAINING DAY</span>
+        <strong>${esc(s.day)}</strong>
+      </div>
+      <div class="training-info">
+        <span>TRAINING TIME</span>
+        <strong>${esc(s.startTime)} – ${esc(s.endTime)}</strong>
+      </div>
+      ${s.location?`
+        <div class="training-info">
+          <span>LOCATION</span>
+          <strong>${esc(s.location)}</strong>
+        </div>
+      `:""}
+      ${s.notes?`<div class="notes">${esc(s.notes)}</div>`:""}
+    </article>
+  `).join(""):`<div class="empty">Training schedules will be announced soon.</div>`;
+}
+
+function renderTrainingAdmin(){
+  const sessions=(state.trainingSessions||[]).slice().sort((a,b)=>{
+    const dayOrder=TRAINING_DAYS.indexOf(a.day)-TRAINING_DAYS.indexOf(b.day);
+    return dayOrder||String(a.startTime||"").localeCompare(String(b.startTime||""));
+  });
+
+  return `
+    <div class="heading">
+      <h3>TRAINING SCHEDULE</h3>
+      <button class="btn small" onclick="trainingForm()">+ ADD SESSION</button>
+    </div>
+
+    <div class="notice">
+      Manage training days and hours for every age category.
+      Changes will appear immediately on the public website.
+    </div>
+
+    ${sessions.map(s=>`
+      <div class="training-admin-card">
+        <div class="training-admin-info">
+          <strong>U${esc(s.category)} · ${esc(s.day)}</strong>
+          <small>${esc(s.startTime)} – ${esc(s.endTime)}${s.location?" · "+esc(s.location):""}</small>
+        </div>
+        <div class="admin-product-actions">
+          <button class="btn outline small" onclick="trainingForm('${esc(s.id)}')">EDIT</button>
+          <button class="btn danger small" onclick="deleteTraining('${esc(s.id)}')">DELETE</button>
+        </div>
+      </div>
+    `).join("")||`<div class="empty">No training sessions added.</div>`}
+  `;
+}
+
+function trainingForm(id){
+  const s=state.trainingSessions.find(x=>x.id===id)||{
+    category:"2009",
+    day:"Monday",
+    startTime:"17:00",
+    endTime:"18:30",
+    location:"",
+    notes:""
+  };
+
+  openAdminModal(`
+    <div class="modal" style="width:min(550px,100%)">
+      <h2>${id?"EDIT":"ADD"} TRAINING SESSION</h2>
+
+      <div class="field">
+        <label>AGE CATEGORY</label>
+        <select id="tfCategory">
+          ${AGE_CATEGORIES.map(c=>`
+            <option value="${esc(c)}" ${String(s.category)===c?"selected":""}>U${esc(c)}</option>
+          `).join("")}
+        </select>
+      </div>
+
+      <div class="field">
+        <label>TRAINING DAY</label>
+        <select id="tfDay">
+          ${TRAINING_DAYS.map(d=>`
+            <option value="${esc(d)}" ${s.day===d?"selected":""}>${esc(d)}</option>
+          `).join("")}
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>START TIME</label>
+          <input id="tfStartTime" type="time" value="${esc(s.startTime)}" required>
+        </div>
+        <div class="field">
+          <label>END TIME</label>
+          <input id="tfEndTime" type="time" value="${esc(s.endTime)}" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>LOCATION (OPTIONAL)</label>
+        <input id="tfLocation" maxlength="100" value="${esc(s.location||"")}" placeholder="Training ground">
+      </div>
+
+      <div class="field">
+        <label>NOTES (OPTIONAL)</label>
+        <textarea id="tfNotes" maxlength="500">${esc(s.notes||"")}</textarea>
+      </div>
+
+      <div class="row">
+        <button class="btn outline" onclick="closeAdminModal();renderAdmin()">CANCEL</button>
+        <button class="btn" onclick="saveTraining('${esc(id||"")}')">SAVE SESSION</button>
+      </div>
+    </div>
+  `);
+}
+
+function saveTraining(id){
+  const category=$("tfCategory").value;
+  const day=$("tfDay").value;
+  const startTime=$("tfStartTime").value;
+  const endTime=$("tfEndTime").value;
+
+  if(!category||!day||!startTime||!endTime){
+    notify("Complete all required training details.");
+    return;
+  }
+
+  if(startTime>=endTime){
+    notify("End time must be later than start time.");
+    return;
+  }
+
+  const session={
+    id:id||uid(),
+    category,
+    day,
+    startTime,
+    endTime,
+    location:$("tfLocation").value.trim(),
+    notes:$("tfNotes").value.trim()
+  };
+
+  const duplicate=state.trainingSessions.find(s=>
+    s.id!==id&&
+    s.category===category&&
+    s.day===day&&
+    (
+      (startTime<s.endTime&&endTime>s.startTime)
+    )
+  );
+
+  if(duplicate){
+    notify("This age category already has an overlapping session on that day.");
+    return;
+  }
+
+  const i=state.trainingSessions.findIndex(x=>x.id===id);
+
+  if(i>=0)state.trainingSessions[i]=session;
+  else state.trainingSessions.push(session);
+
+  closeAdminModal();
+
+  saveState().then(()=>{
+    renderAdmin();
+    notify("Training schedule saved.");
+  });
+}
+
+function deleteTraining(id){
+  if(!confirm("Delete this training session?"))return;
+
+  state.trainingSessions=state.trainingSessions.filter(s=>s.id!==id);
+
+  saveState().then(()=>{
+    renderAdmin();
+    notify("Training session deleted.");
+  });
+}
 
 /* CUSTOMIZE / SETTINGS */
-function renderCustomizeAdmin(){return `<h3>Customize home page</h3><div class="field"><label>HERO TAG</label><input id="cHeroTag" value="${esc(state.settings.heroTag)}"></div><div class="field"><label>HERO TITLE</label><input id="cHeroTitle" value="${esc(state.settings.heroTitle)}"></div><div class="field"><label>DESCRIPTION</label><textarea id="cHeroDescription">${esc(state.settings.heroDescription)}</textarea></div><div class="field"><label>SHOP TITLE</label><input id="cShopTitle" value="${esc(state.settings.shopTitle)}"></div><div class="field"><label>SHOP DESCRIPTION</label><textarea id="cShopDescription">${esc(state.settings.shopDescription)}</textarea></div><div class="field"><label>FOOTER</label><input id="cFooter" value="${esc(state.settings.footerText)}"></div><div class="field"><label>ACADEMY LOGO URL</label><input id="cLogo" value="${esc(state.settings.academyLogo)}"></div><button class="btn" onclick="saveCustomize()">SAVE CUSTOMIZATION</button>`}
-async function saveCustomize(){Object.assign(state.settings,{heroTag:$("cHeroTag").value,heroTitle:$("cHeroTitle").value,heroDescription:$("cHeroDescription").value,shopTitle:$("cShopTitle").value,shopDescription:$("cShopDescription").value,footerText:$("cFooter").value,academyLogo:$("cLogo").value});await saveState();renderAdmin();notify("Customization saved.")}
-function renderSettingsAdmin(){return `<h3>Settings</h3><div class="field"><label>CURRENCY</label><select id="settingsCurrency"><option ${state.settings.currency==="TND"?"selected":""}>TND</option><option ${state.settings.currency==="DT"?"selected":""}>DT</option><option ${state.settings.currency==="EUR"?"selected":""}>EUR</option></select></div><button class="btn" onclick="saveSettings()">SAVE SETTINGS</button><div class="notice" style="margin-top:20px">Admin access is protected by the configured staff password.</div>`}
-async function saveSettings(){state.settings.currency=$("settingsCurrency").value;await saveState();renderAdmin();notify("Settings saved.")}
+
+function renderCustomizeAdmin(){
+  return `
+    <h3>Customize home page</h3>
+    <div class="field"><label>HERO TAG</label><input id="cHeroTag" value="${esc(state.settings.heroTag)}"></div>
+    <div class="field"><label>HERO TITLE</label><input id="cHeroTitle" value="${esc(state.settings.heroTitle)}"></div>
+    <div class="field"><label>DESCRIPTION</label><textarea id="cHeroDescription">${esc(state.settings.heroDescription)}</textarea></div>
+    <div class="field"><label>SHOP TITLE</label><input id="cShopTitle" value="${esc(state.settings.shopTitle)}"></div>
+    <div class="field"><label>SHOP DESCRIPTION</label><textarea id="cShopDescription">${esc(state.settings.shopDescription)}</textarea></div>
+    <div class="field"><label>FOOTER</label><input id="cFooter" value="${esc(state.settings.footerText)}"></div>
+    <div class="field"><label>ACADEMY LOGO URL</label><input id="cLogo" value="${esc(state.settings.academyLogo)}"></div>
+    <button class="btn" onclick="saveCustomize()">SAVE CUSTOMIZATION</button>
+  `;
+}
+
+async function saveCustomize(){
+  Object.assign(state.settings,{
+    heroTag:$("cHeroTag").value,
+    heroTitle:$("cHeroTitle").value,
+    heroDescription:$("cHeroDescription").value,
+    shopTitle:$("cShopTitle").value,
+    shopDescription:$("cShopDescription").value,
+    footerText:$("cFooter").value,
+    academyLogo:$("cLogo").value
+  });
+
+  await saveState();
+  renderAdmin();
+  notify("Customization saved.");
+}
+
+function renderSettingsAdmin(){
+  return `
+    <h3>Settings</h3>
+    <div class="field">
+      <label>CURRENCY</label>
+      <select id="settingsCurrency">
+        <option ${state.settings.currency==="TND"?"selected":""}>TND</option>
+        <option ${state.settings.currency==="DT"?"selected":""}>DT</option>
+        <option ${state.settings.currency==="EUR"?"selected":""}>EUR</option>
+      </select>
+    </div>
+    <button class="btn" onclick="saveSettings()">SAVE SETTINGS</button>
+    <div class="notice" style="margin-top:20px">Admin access is protected by the configured staff password.</div>
+  `;
+}
+
+async function saveSettings(){
+  state.settings.currency=$("settingsCurrency").value;
+  await saveState();
+  renderAdmin();
+  notify("Settings saved.");
+}
 
 /* MODALS */
+
 function openAdminModal(html){
-  let old=$("adminModalOverlay");if(old)old.remove();
-  const wrap=document.createElement("div");wrap.id="adminModalOverlay";wrap.className="overlay";wrap.innerHTML=html;wrap.addEventListener("click",e=>{if(e.target===wrap)closeAdminModal()});document.body.appendChild(wrap);
+  let old=$("adminModalOverlay");
+  if(old)old.remove();
+
+  const wrap=document.createElement("div");
+  wrap.id="adminModalOverlay";
+  wrap.className="overlay";
+  wrap.innerHTML=html;
+
+  wrap.addEventListener("click",e=>{
+    if(e.target===wrap)closeAdminModal();
+  });
+
+  document.body.appendChild(wrap);
 }
-function closeAdminModal(){const m=$("adminModalOverlay");if(m)m.remove()}
+
+function closeAdminModal(){
+  const m=$("adminModalOverlay");
+  if(m)m.remove();
+}
 
 /* FIREBASE */
+
 async function initialize(){
-  loadLocal();state=normalizeState(state);renderSettings();renderStore();renderPlayers();renderUpcomingMatches();
-  if(!configured){updateNotice();return}
+  loadLocal();
+  state=normalizeState(state);
+
+  renderSettings();
+  renderStore();
+  renderPlayers();
+  renderUpcomingMatches();
+  renderTrainingSchedule();
+
+  if(!configured){
+    updateNotice();
+    return;
+  }
+
   try{
-    const appModule=await import(SDK+"firebase-app.js"),dbModule=await import(SDK+"firebase-database.js");
-    const app=appModule.initializeApp(firebaseConfig);db=dbModule.getDatabase(app);storage=dbModule;
+    const appModule=await import(SDK+"firebase-app.js");
+    const dbModule=await import(SDK+"firebase-database.js");
+
+    const app=appModule.initializeApp(firebaseConfig);
+    db=dbModule.getDatabase(app);
+    storage=dbModule;
+
     const ref=dbModule.ref(db,"azmourAcademy");
-    dbModule.onValue(ref,snapshot=>{const data=snapshot.val();if(data){state=normalizeState(data);saveLocal();renderStore();renderPlayers();renderUpcomingMatches();if(loggedIn)renderAdmin()}cloudReady=true;updateNotice()});
-  }catch(e){console.error("Firebase initialization failed:",e);cloudReady=false;updateNotice()}
+
+    dbModule.onValue(ref,snapshot=>{
+      const data=snapshot.val();
+
+      if(data){
+        state=normalizeState(data);
+        saveLocal();
+
+        renderStore();
+        renderPlayers();
+        renderUpcomingMatches();
+        renderTrainingSchedule();
+
+        if(loggedIn)renderAdmin();
+      }
+
+      cloudReady=true;
+      updateNotice();
+    });
+
+  }catch(e){
+    console.error("Firebase initialization failed:",e);
+    cloudReady=false;
+    updateNotice();
+  }
 }
+
 initialize();
 
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePassword();closeOrder();closeProductDetails();closePlayerDetails();closeAdminModal()}});
-window.addEventListener("resize",()=>{if(!$("playerDetailOverlay").classList.contains("hidden")){const p=state.players.find(x=>x.id);}});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    closePassword();
+    closeOrder();
+    closeProductDetails();
+    closePlayerDetails();
+    closeAdminModal();
+  }
+});
+
+window.addEventListener("resize",()=>{
+  if(!$("playerDetailOverlay").classList.contains("hidden")){
+    const canvas=$("playerRadar");
+    if(canvas){
+      const p=state.players.find(x=>x.id);
+      if(p){
+        const keeper=isGoalkeeper(p.position);
+        const labels=keeper
+          ?["الارتماء","ردة الفعل","التمركز","الإمساك","السرعة","التمريرة"]
+          :["التمرير","التسديد","السرعة","المراوغة","الدفاع","القوة البدنية","التحمل","الذكاء"];
+        drawRadar(labels,p.stats||{});
+      }
+    }
+  }
+});
 </script>
 </body>
 </html>
